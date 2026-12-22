@@ -55,6 +55,44 @@ const paths = {
     </>
   ),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  chat: (
+    <>
+      <path d="M4 19.5l1.3-3.9A8 8 0 1112 20a8 8 0 01-3.9-1z" />
+      <path d="M9 10.5c.4 1.6 1.9 3.1 3.5 3.5l1-1 2 1v1" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </>
+  ),
+  alert: (
+    <>
+      <path d="M12 3l9.5 17h-19z" />
+      <path d="M12 10v4M12 17h.01" />
+    </>
+  ),
+  calendar: (
+    <>
+      <path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" />
+    </>
+  ),
+  bulb: (
+    <>
+      <path d="M9 18h6M10 21h4" />
+      <path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z" />
+    </>
+  ),
+  rupee: <path d="M7 4h10M7 8h10M7 4h3a4 4 0 010 8H7l8 8" />,
+  bag: (
+    <>
+      <path d="M5 8h14l-1 13H6z" />
+      <path d="M9 8V6a3 3 0 016 0v2" />
+    </>
+  ),
+  external: <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />,
+  chevronDown: <path d="M6 9l6 6 6-6" />,
 } as const;
 
 export type IconName = keyof typeof paths;

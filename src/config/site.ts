@@ -19,6 +19,9 @@ export const site = {
   address: "[Training ground address, Jodhpur]",
   hours: "[Office / enquiry hours]",
   coachName: "[Head coach name]",
+
+  /** What the contact-page map shows. Replace with the exact ground address once known. */
+  mapQuery: "Jodhpur, Rajasthan",
 } as const;
 
 export const navLinks = [
@@ -34,9 +37,33 @@ export function isPlaceholder(value: string): boolean {
   return /^\[.*\]$/.test(value.trim());
 }
 
+/** Placeholder text without its brackets, e.g. "[Batch 1]" -> "Batch 1". */
+export function stripPlaceholder(value: string): string {
+  return isPlaceholder(value) ? value.trim().slice(1, -1) : value;
+}
+
 /** Digits-only phone number for tel: and wa.me links, or null while it is a placeholder. */
 export function dialable(value: string): string | null {
   if (isPlaceholder(value)) return null;
   const digits = value.replace(/[^\d+]/g, "");
   return digits.length >= 10 ? digits : null;
+}
+
+export function telHref(value: string): string | null {
+  const number = dialable(value);
+  return number ? `tel:${number}` : null;
+}
+
+export function whatsappHref(value: string): string | null {
+  const number = dialable(value)?.replace(/^\+/, "");
+  if (!number) return null;
+  return `https://wa.me/${number.length === 10 ? `91${number}` : number}`;
+}
+
+export function mapEmbedSrc(): string {
+  return `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`;
+}
+
+export function mapLinkHref(): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
 }

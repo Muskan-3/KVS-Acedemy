@@ -11,7 +11,7 @@ const highlights: Highlight[] = [
     href: "/about",
     title: "About the Academy",
     text: "Who we are, how we train, and the coach behind every session.",
-    cta: "Meet the coach",
+    cta: "About us",
     icon: "users",
     image: images.aboutAcademy,
   },

@@ -44,6 +44,13 @@ body {
   color: var(--color-navy-950);
 }
 
+input,
+select,
+textarea,
+fieldset {
+  scroll-margin-top: 7rem;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-saffron-400);
   outline-offset: 3px;

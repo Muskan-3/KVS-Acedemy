@@ -140,6 +140,7 @@ const placeholder = (alt: string): SiteImage => ({ src: null, alt, width: 1200, 
 
 export const images = {
   hero: stock.heroRaid,
+  aboutHeader: stock.beach,
   aboutAcademy: stock.villageKids,
   coach: placeholder("Photo of the head coach"),
   batches: stock.teamLine,
