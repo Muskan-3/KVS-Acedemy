@@ -1,0 +1,67 @@
+import Link from "next/link";
+import { navLinks, site } from "@/config/site";
+import { Container } from "../ui/Container";
+import { Icon, type IconName } from "../ui/Icon";
+import { PlaceholderText } from "../ui/PlaceholderText";
+import { Logo } from "./Logo";
+
+const contactRows: Array<{ icon: IconName; label: string; value: string }> = [
+  { icon: "mapPin", label: "Address", value: site.address },
+  { icon: "phone", label: "Phone", value: site.phone },
+  { icon: "mail", label: "Email", value: site.email },
+];
+
+export function Footer() {
+  return (
+    <footer className="border-t border-white/10 bg-navy-900">
+      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.4fr]">
+        <div>
+          <Logo />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">{site.description}</p>
+        </div>
+
+        <nav aria-label="Footer">
+          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-saffron-400">Explore</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
+            {[...navLinks, { href: "/register", label: "Register" }].map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-slate-300 hover:text-white">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-saffron-400">Contact</h2>
+          <ul className="mt-4 space-y-3 text-sm text-slate-300">
+            {contactRows.map((row) => (
+              <li key={row.label} className="flex gap-3">
+                <Icon name={row.icon} className="mt-0.5 size-5 shrink-0 text-saffron-400" />
+                <span>
+                  <span className="sr-only">{row.label}: </span>
+                  <PlaceholderText value={row.value} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+
+      <div className="border-t border-white/10">
+        <Container className="flex flex-col gap-2 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {site.name}, {site.city}
+          </p>
+          <p>
+            Photos are free-licensed stock images, not of the academy.{" "}
+            <Link href="/credits" className="underline hover:text-white">
+              Photo credits
+            </Link>
+          </p>
+        </Container>
+      </div>
+    </footer>
+  );
+}

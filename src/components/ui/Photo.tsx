@@ -1,0 +1,42 @@
+import Image from "next/image";
+import type { SiteImage } from "@/config/images";
+import { cn } from "@/lib/cn";
+import { Icon } from "./Icon";
+
+type Props = {
+  image: SiteImage;
+  sizes: string;
+  className?: string;
+  /** Load straight away; use only for the main image at the top of a page. */
+  eager?: boolean;
+};
+
+/** Fills its (relatively positioned) parent, or shows a neat placeholder when there is no photo yet. */
+export function Photo({ image, sizes, className, eager }: Props) {
+  if (!image.src) {
+    return (
+      <div
+        role="img"
+        aria-label={`${image.alt} (photo coming soon)`}
+        className={cn(
+          "absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-navy-800 to-navy-900 text-slate-400",
+          className,
+        )}
+      >
+        <Icon name="camera" className="size-10 text-saffron-400/80" />
+        <span className="font-display text-sm uppercase tracking-widest">Photo coming soon</span>
+      </div>
+    );
+  }
+  return (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      fill
+      sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
+      className={cn("object-cover", className)}
+    />
+  );
+}
