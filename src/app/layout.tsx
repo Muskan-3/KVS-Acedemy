@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Oswald } from "next/font/google";
+import { Inter, Laila, Oswald } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { site } from "@/config/site";
@@ -7,6 +7,9 @@ import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const oswald = Oswald({ variable: "--font-oswald", subsets: ["latin"], weight: ["500", "600", "700"] });
+
+/** Devanagari, for the Rajasthani phrases. */
+const laila = Laila({ variable: "--font-laila", subsets: ["devanagari"], weight: "600" });
 
 export const metadata: Metadata = {
   title: {
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${oswald.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${oswald.variable} ${laila.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <a
           href="#main"

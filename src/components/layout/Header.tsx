@@ -24,7 +24,7 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-950/90 backdrop-blur-md">
+    <header data-theme="sand" className="sticky top-0 z-50 border-b border-sand-300/60 bg-sand-50/95 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between gap-4 lg:h-20">
         <Logo />
 
@@ -37,7 +37,7 @@ export function Header() {
                   aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
                     "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                    isActive(link.href) ? "bg-white/10 text-saffron-300" : "text-slate-200 hover:text-white",
+                    isActive(link.href) ? "bg-sand-200 text-maroon-700" : "text-dusk-900 hover:bg-sand-100",
                   )}
                 >
                   {link.label}
@@ -59,7 +59,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-11 place-items-center rounded-full text-white hover:bg-white/10 lg:hidden"
+            className="grid size-11 place-items-center rounded-full text-dusk-900 hover:bg-sand-200 lg:hidden"
           >
             <Icon name={open ? "close" : "menu"} />
           </button>
@@ -70,7 +70,7 @@ export function Header() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!open}
-        className="border-t border-white/10 bg-navy-950 lg:hidden"
+        className="border-t border-sand-300/60 bg-sand-50 lg:hidden"
       >
         <Container className="py-4">
           <ul className="flex flex-col gap-1">
@@ -82,7 +82,7 @@ export function Header() {
                   aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
                     "block rounded-lg px-4 py-3 text-base font-medium",
-                    isActive(link.href) ? "bg-white/10 text-saffron-300" : "text-slate-200 hover:bg-white/5",
+                    isActive(link.href) ? "bg-sand-200 text-maroon-700" : "text-dusk-900 hover:bg-sand-100",
                   )}
                 >
                   {link.label}

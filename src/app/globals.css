@@ -3,6 +3,12 @@
 @theme inline {
   --font-sans: var(--font-inter);
   --font-display: var(--font-oswald);
+  --font-deva: var(--font-laila);
+
+  /* Text colours that follow the surface they sit on (see data-theme below). */
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-accent: var(--accent);
 }
 
 @theme {
@@ -11,17 +17,26 @@
   --color-navy-800: #111f42;
   --color-navy-700: #1a2b57;
   --color-navy-600: #2a3d6e;
-  --color-saffron-300: #ffc27a;
-  --color-saffron-400: #ffa94d;
-  --color-saffron-500: #ff9933;
-  --color-saffron-600: #e67e14;
+  --color-saffron-300: #f9cf97;
+  --color-saffron-400: #f2b066;
+  --color-saffron-500: #eb9a45;
+  --color-saffron-600: #d57f27;
+  --color-sand-50: #fcf8f0;
+  --color-sand-100: #f6ecdb;
+  --color-sand-200: #ecdcc1;
+  --color-sand-300: #dcc5a0;
+  --color-dusk-900: #1f2547;
+  --color-dusk-800: #2a3261;
+  --color-jodhpur-600: #2f6593;
+  --color-jodhpur-700: #27557d;
+  --color-maroon-700: #7b2d3b;
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -30,6 +45,22 @@
   }
 }
 
+/* Dark surfaces are the default; sandstone areas opt in with data-theme="sand". */
+:root,
+[data-theme="dusk"] {
+  --heading: #ffffff;
+  --body: var(--color-slate-300);
+  --accent: var(--color-saffron-400);
+}
+
+[data-theme="sand"] {
+  --heading: var(--color-dusk-900);
+  --body: #474d6b;
+  --accent: var(--color-maroon-700);
+}
+
+@custom-variant sand (&:where([data-theme="sand"] *));
+
 html {
   scroll-behavior: smooth;
 }
@@ -37,6 +68,32 @@ html {
 body {
   background: var(--color-navy-950);
   color: var(--color-slate-200);
+}
+
+body:has(#main > [data-theme="sand"]) {
+  background: var(--color-sand-50);
+}
+
+/* Bandhani: tie-dye dots, faded out at the edges, behind a heading. */
+.bandhani {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-theme="sand"] .bandhani::before {
+  content: "";
+  position: absolute;
+  inset: -2.5rem -1rem;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='%237b2d3b'%3E%3Ccircle cx='28' cy='14' r='1.5'/%3E%3Ccircle cx='21' cy='21' r='1.5'/%3E%3Ccircle cx='35' cy='21' r='1.5'/%3E%3Ccircle cx='14' cy='28' r='1.5'/%3E%3Ccircle cx='28' cy='28' r='1.5'/%3E%3Ccircle cx='42' cy='28' r='1.5'/%3E%3Ccircle cx='21' cy='35' r='1.5'/%3E%3Ccircle cx='35' cy='35' r='1.5'/%3E%3Ccircle cx='28' cy='42' r='1.5'/%3E%3Ccircle cx='0' cy='0' r='1.5'/%3E%3Ccircle cx='56' cy='0' r='1.5'/%3E%3Ccircle cx='0' cy='56' r='1.5'/%3E%3Ccircle cx='56' cy='56' r='1.5'/%3E%3C/svg%3E") center / 56px;
+  opacity: 0.24;
+  mask-image: radial-gradient(closest-side, black 20%, transparent);
+  pointer-events: none;
+}
+
+.leheriya {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' fill='none' stroke-width='1.6'%3E%3Cpath d='M-10 4.5Q0 -1.5 10 4.5T30 4.5T50 4.5' stroke='%23eb9a45'/%3E%3Cpath d='M-10 9Q0 3 10 9T30 9T50 9' stroke='%237b2d3b'/%3E%3Cpath d='M-10 13.5Q0 7.5 10 13.5T30 13.5T50 13.5' stroke='%232f6593'/%3E%3C/svg%3E") center / 40px 16px repeat-x;
+  opacity: 0.65;
 }
 
 ::selection {
@@ -54,6 +111,14 @@ fieldset {
 :focus-visible {
   outline: 3px solid var(--color-saffron-400);
   outline-offset: 3px;
+}
+
+[data-theme="sand"] :focus-visible {
+  outline-color: var(--color-maroon-700);
+}
+
+[data-theme="dusk"] :focus-visible {
+  outline-color: var(--color-saffron-300);
 }
 
 /* Scroll-linked reveal; browsers without support simply show the content. */

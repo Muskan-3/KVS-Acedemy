@@ -8,10 +8,10 @@ export function Logo() {
         {site.shortName}
       </span>
       <span className="leading-tight">
-        <span className="block font-display text-lg font-bold uppercase tracking-wide text-white">
+        <span className="block font-display text-lg font-bold uppercase tracking-wide text-heading">
           Kabaddi Academy
         </span>
-        <span className="block text-xs uppercase tracking-[0.2em] text-saffron-300">{site.city}</span>
+        <span className="block text-xs uppercase tracking-[0.2em] text-accent">{site.city}</span>
       </span>
     </Link>
   );
