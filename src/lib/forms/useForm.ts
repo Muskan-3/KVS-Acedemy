@@ -48,7 +48,14 @@ export function useForm<T extends FormValues>(initial: T, validate: (values: T) 
     await onValid(values);
   }
 
+  function reset() {
+    setValues(initial);
+    setErrors({});
+    setTouched({});
+    setAttempted(false);
+  }
+
   const summary = attempted ? (Object.entries(errors) as Array<[keyof T & string, string]>) : [];
 
-  return { values, setField, blurField, errorFor, handleSubmit, summary, summaryRef };
+  return { values, setField, blurField, errorFor, handleSubmit, reset, summary, summaryRef };
 }

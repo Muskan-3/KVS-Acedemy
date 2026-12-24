@@ -28,7 +28,7 @@ export function validateContact(v: ContactValues): FormErrors<ContactValues> {
   });
 }
 
-/** Cleaned-up data, ready to save (e.g. as a Supabase row) once a backend exists. */
+/** Cleaned-up data, ready to save as a row in the Supabase "messages" table. */
 export function toContactRecord(v: ContactValues) {
   return {
     name: v.name.trim(),

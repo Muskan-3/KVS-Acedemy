@@ -63,8 +63,7 @@ export default function ContactPage() {
           <div className="rounded-2xl border border-white/10 bg-navy-900 p-6 sm:p-8">
             <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-white">Send a message</h2>
             <p className="mb-6 mt-2 text-slate-300">
-              Online messages aren&apos;t connected yet: the form checks your details but can&apos;t send them. For
-              now, please call or WhatsApp.
+              Fill in the form and the academy will reply by phone or email.
             </p>
             <ContactForm />
           </div>

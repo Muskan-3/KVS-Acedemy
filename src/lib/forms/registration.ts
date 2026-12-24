@@ -78,7 +78,7 @@ export function validateRegistration(v: RegistrationValues, today: Date): FormEr
   });
 }
 
-/** Cleaned-up data, ready to save (e.g. as a Supabase row) once a backend exists. */
+/** Cleaned-up data, ready to save as a row in the Supabase "students" table. */
 export function toRegistrationRecord(v: RegistrationValues) {
   return {
     student_name: v.studentName.trim(),

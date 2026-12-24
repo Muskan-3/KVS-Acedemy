@@ -1,23 +1,22 @@
 "use client";
 
-import { useRef, useState } from "react";
 import {
   batchOptions,
   emptyRegistration,
   experienceOptions,
   genderOptions,
   MESSAGE_MAX,
-  toRegistrationRecord,
   validateRegistration,
   type RegistrationValues,
 } from "@/lib/forms/registration";
-import { submitRegistration, type SubmitResult } from "@/lib/forms/submit";
+import { submitRegistration } from "@/lib/forms/submit";
 import { useForm } from "@/lib/forms/useForm";
+import { useSubmission } from "@/lib/forms/useSubmission";
 import { buttonClasses } from "../ui/ButtonLink";
 import { ContactActions } from "../ui/ContactActions";
 import { Icon } from "../ui/Icon";
 import { Notice } from "../ui/Notice";
-import { CheckboxField, ErrorSummary, RadioGroupField, SelectField, TextAreaField, TextField } from "./fields";
+import { CheckboxField, ErrorSummary, RadioGroupField, SelectField, SpamTrap, TextAreaField, TextField } from "./fields";
 
 const P = "reg-";
 
@@ -36,9 +35,7 @@ const labels: Record<keyof RegistrationValues, string> = {
 
 export function RegistrationForm() {
   const form = useForm<RegistrationValues>(emptyRegistration, (v) => validateRegistration(v, new Date()));
-  const [result, setResult] = useState<SubmitResult | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const resultRef = useRef<HTMLDivElement>(null);
+  const { result, clearResult, submitting, send, resultRef, trapRef } = useSubmission();
   const { values: v } = form;
 
   const field = <K extends keyof RegistrationValues>(name: K) => ({
@@ -48,21 +45,20 @@ export function RegistrationForm() {
     onBlur: () => form.blurField(name),
   });
   const update = <K extends keyof RegistrationValues>(name: K) => (value: RegistrationValues[K]) => {
-    setResult(null);
+    clearResult();
     form.setField(name, value);
   };
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) =>
     form.handleSubmit(event, async (values) => {
-      setSubmitting(true);
-      setResult(await submitRegistration(toRegistrationRecord(values)));
-      setSubmitting(false);
-      requestAnimationFrame(() => resultRef.current?.focus());
+      const saved = await send((meta) => submitRegistration(values, meta));
+      if (saved) form.reset();
     });
 
   return (
     <form noValidate onSubmit={onSubmit} className="space-y-8" aria-label="Player registration">
       <ErrorSummary errors={form.summary} idPrefix={P} labels={labels} summaryRef={form.summaryRef} />
+      <SpamTrap inputRef={trapRef} />
 
       <fieldset className="space-y-6">
         <legend className="mb-4 font-display text-xl font-semibold uppercase tracking-wide text-saffron-300">
@@ -164,7 +160,7 @@ export function RegistrationForm() {
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <button type="submit" disabled={submitting} className={buttonClasses("primary", "disabled:opacity-60")}>
-          {submitting ? "Checking…" : "Submit registration"}
+          {submitting ? "Sending…" : "Submit registration"}
           <Icon name="arrowRight" className="size-5" />
         </button>
         <p className="text-sm text-slate-400">
@@ -173,22 +169,13 @@ export function RegistrationForm() {
       </div>
 
       <div ref={resultRef} tabIndex={-1} aria-live="polite" className="focus:outline-none">
-        {result?.status === "unavailable" && (
-          <Notice tone="warning" title="Online registration is coming soon: nothing has been sent">
-            <p>
-              Your details are filled in correctly, but this form isn&apos;t connected yet, so they have not been
-              sent to the academy. To register now, please call or WhatsApp the academy, or visit the training
-              ground.
-            </p>
-            <ContactActions className="mt-4" />
-          </Notice>
-        )}
         {result?.status === "sent" && (
           <Notice title="Registration received">The academy will contact you on the phone number given.</Notice>
         )}
         {result?.status === "error" && (
-          <Notice tone="warning" title="Something went wrong">
-            {result.message}
+          <Notice tone="warning" title="There was a problem with your registration">
+            <p>{result.message}</p>
+            <ContactActions className="mt-4" />
           </Notice>
         )}
       </div>

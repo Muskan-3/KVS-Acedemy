@@ -43,9 +43,9 @@ export const tips: Tip[] = [
 
 export const announcements: Announcement[] = [
   {
-    title: "Online registration is coming soon",
+    title: "Register online",
     date: "",
-    body: "The registration form on this website is not connected yet, so it cannot send your details. To join now, call or WhatsApp the academy, or visit the training ground.",
+    body: "You can now send a player registration from the Register page. A parent or guardian must fill in the form.",
   },
   {
     title: "[Announcement title]",

@@ -302,6 +302,18 @@ export function CheckboxField({
   );
 }
 
+/** Hidden from people and screen readers; bots that fill in every field give themselves away. */
+export function SpamTrap({ inputRef }: { inputRef: React.RefObject<HTMLInputElement | null> }) {
+  return (
+    <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
+      <label>
+        Leave this field empty
+        <input ref={inputRef} type="text" name="leave_empty" tabIndex={-1} autoComplete="off" />
+      </label>
+    </div>
+  );
+}
+
 /** Lists every error after a failed submit; each item moves focus to its field. */
 export function ErrorSummary({
   errors,
