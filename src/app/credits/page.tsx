@@ -19,20 +19,33 @@ export default function CreditsPage() {
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
         {photos.map(({ src, alt, credit }) =>
           src && credit ? (
-            <li key={src} className="flex gap-4 rounded-xl border border-white/10 bg-navy-900 p-3">
+            <li
+              key={src}
+              className="flex gap-4 rounded-xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 p-3"
+            >
               <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-lg">
                 <Image src={src} alt={alt} fill sizes="96px" className="object-cover" />
               </div>
               <div className="min-w-0 text-sm leading-relaxed">
-                <p className="font-medium text-white">
-                  <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-saffron-300">
+                <p className="font-medium text-heading">
+                  <a
+                    href={credit.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-accent"
+                  >
                     {credit.title}
                   </a>
                 </p>
-                <p className="text-slate-300">by {credit.author}</p>
-                <p className="text-slate-400">
+                <p className="text-body">by {credit.author}</p>
+                <p className="text-body">
                   Licence:{" "}
-                  <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer license" className="underline hover:text-white">
+                  <a
+                    href={credit.licenseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer license"
+                    className="underline hover:text-accent"
+                  >
                     {credit.license}
                   </a>
                   . Resized and cropped for display.

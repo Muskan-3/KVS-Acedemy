@@ -35,19 +35,19 @@ export default function ContactPage() {
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
           <div className="space-y-8">
             <div>
-              <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-white">Quick contact</h2>
+              <h2 className="font-display text-2xl font-semibold text-heading">Quick contact</h2>
               <ContactActions className="mt-4 lg:flex-col" />
             </div>
 
-            <dl className="space-y-4 rounded-2xl border border-white/10 bg-navy-900 p-6">
+            <dl className="space-y-4 rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 p-6">
               {details.map((d) => (
                 <div key={d.label} className="flex items-start gap-3">
-                  <Icon name={d.icon} className="mt-0.5 size-5 shrink-0 text-saffron-400" />
+                  <Icon name={d.icon} className="mt-0.5 size-5 shrink-0 text-accent" />
                   <div className="min-w-0">
-                    <dt className="text-sm text-slate-400">{d.label}</dt>
-                    <dd className="break-words text-white">
+                    <dt className="text-sm text-body">{d.label}</dt>
+                    <dd className="break-words text-heading">
                       {d.label === "Email" && !isPlaceholder(d.value) ? (
-                        <a href={`mailto:${d.value}`} className="underline hover:text-saffron-300">
+                        <a href={`mailto:${d.value}`} className="underline hover:text-accent">
                           {d.value}
                         </a>
                       ) : (
@@ -60,11 +60,9 @@ export default function ContactPage() {
             </dl>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-navy-900 p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-white">Send a message</h2>
-            <p className="mb-6 mt-2 text-slate-300">
-              Fill in the form and the academy will reply by phone or email.
-            </p>
+          <div className="rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 p-6 sm:p-8">
+            <h2 className="font-display text-2xl font-semibold text-heading">Send a message</h2>
+            <p className="mb-6 mt-2 text-body">Fill in the form and the academy will reply by phone or email.</p>
             <ContactForm />
           </div>
         </Container>
@@ -73,27 +71,27 @@ export default function ContactPage() {
       <section aria-labelledby="map-title" className="pb-20">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="map-title" className="font-display text-2xl font-bold uppercase tracking-wide text-white">
+            <h2 id="map-title" className="font-display text-2xl font-semibold text-heading">
               Find us
             </h2>
             <a
               href={mapLinkHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-saffron-300 underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-1.5 text-accent underline-offset-4 hover:underline"
             >
               Open in Google Maps <Icon name="external" className="size-4" />
             </a>
           </div>
           {isPlaceholder(site.address) && (
-            <p className="mt-3 text-sm text-slate-400">
-              <span className="rounded border border-dashed border-saffron-400/70 px-1.5 py-0.5 text-saffron-300">
+            <p className="mt-3 text-sm text-body">
+              <span className="rounded border border-dashed border-accent/50 px-1.5 py-0.5 text-accent">
                 Placeholder
               </span>{" "}
               The map shows {site.city} until the training ground address is added.
             </p>
           )}
-          <div className="mt-5 overflow-hidden rounded-2xl border border-white/10">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-sand-300/70">
             <iframe
               title={`Map of ${site.mapQuery}`}
               src={mapEmbedSrc()}

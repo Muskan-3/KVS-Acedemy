@@ -66,7 +66,7 @@ const steps = [
 
 export default function HomePage() {
   return (
-    <div data-theme="sand" className="bg-sand-50">
+    <>
       <Hero />
       <LeheriyaDivider />
 
@@ -126,6 +126,6 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
-    </div>
+    </>
   );
 }

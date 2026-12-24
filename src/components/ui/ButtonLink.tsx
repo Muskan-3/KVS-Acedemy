@@ -1,15 +1,11 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "outline" | "dark" | "outlineDark";
+type Variant = "primary" | "outline";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-saffron-500 text-navy-950 shadow-lg shadow-saffron-500/20 hover:bg-saffron-400 active:bg-saffron-600",
+  primary: "bg-saffron-500 text-dusk-900 shadow-lg shadow-saffron-500/20 hover:bg-saffron-400 active:bg-saffron-600",
   outline: "border-2 border-heading/70 text-heading hover:border-accent hover:text-accent",
-  /** For use on saffron backgrounds. */
-  dark: "bg-navy-950 text-white hover:bg-navy-800",
-  outlineDark: "border-2 border-navy-950 text-navy-950 hover:bg-navy-950/10",
 };
 
 export const buttonClasses = (variant: Variant = "primary", className?: string) =>

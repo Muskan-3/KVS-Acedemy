@@ -15,7 +15,7 @@ const contactRows: Array<{ icon: IconName; label: string; value: string }> = [
 
 export function Footer() {
   return (
-    <footer>
+    <footer className="pt-8 sm:pt-12">
       <FortSilhouette />
       <div className="bg-dusk-900">
         <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.4fr]">

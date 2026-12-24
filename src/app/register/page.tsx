@@ -14,14 +14,15 @@ export default function RegisterPage() {
   return (
     <>
       <PageHeader
+        greeting={{ phrase: "पधारो सा", meaning: "Padharo sa: welcome" }}
         eyebrow="Join the academy"
         title="Player registration"
         intro="Fill in the player's details. A parent or guardian must complete this form."
         image={images.register}
       />
       <section className="py-12 sm:py-16">
-        <Container className="max-w-3xl">
-          <div className="rounded-2xl border border-white/10 bg-navy-900 p-5 sm:p-8">
+        <Container>
+          <div className="mx-auto max-w-3xl rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 p-5 sm:p-8">
             <RegistrationForm />
           </div>
         </Container>

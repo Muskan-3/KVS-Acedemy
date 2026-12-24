@@ -3,10 +3,10 @@ import { Icon } from "../ui/Icon";
 
 const control = (error?: string) =>
   cn(
-    "block w-full rounded-xl border bg-navy-950/70 px-4 py-3 text-base text-white placeholder:text-slate-500 transition-colors focus:outline-none focus-visible:outline-none focus:ring-2",
+    "block w-full rounded-xl border bg-white px-4 py-3 text-base text-dusk-900 transition-colors focus:outline-none focus-visible:outline-none focus:ring-2",
     error
-      ? "border-red-400 focus:border-red-300 focus:ring-red-400/40"
-      : "border-white/15 hover:border-white/30 focus:border-saffron-400 focus:ring-saffron-400/30",
+      ? "border-red-700 focus:border-red-700 focus:ring-red-700/25"
+      : "border-dusk-900/50 hover:border-dusk-900/80 focus:border-jodhpur-600 focus:ring-jodhpur-600/30",
   );
 
 type Base = {
@@ -23,14 +23,14 @@ function describedBy(id: string, hint?: string, error?: string) {
 
 function Label({ id, label, required }: { id: string; label: string; required?: boolean }) {
   return (
-    <label htmlFor={id} className="mb-2 block font-medium text-white">
+    <label htmlFor={id} className="mb-2 block font-medium text-heading">
       {label}
       {required ? (
-        <span className="ml-1 text-saffron-400" aria-hidden="true">
+        <span className="ml-1 text-accent" aria-hidden="true">
           *
         </span>
       ) : (
-        <span className="ml-2 text-sm font-normal text-slate-400">(optional)</span>
+        <span className="ml-2 text-sm font-normal text-body">(optional)</span>
       )}
     </label>
   );
@@ -40,12 +40,12 @@ function HintAndError({ id, hint, error }: { id: string; hint?: string; error?: 
   return (
     <>
       {hint && (
-        <p id={`${id}-hint`} className="mt-2 text-sm text-slate-400">
+        <p id={`${id}-hint`} className="mt-2 text-sm text-body">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-2 flex items-start gap-1.5 text-sm font-medium text-red-300">
+        <p id={`${id}-error`} className="mt-2 flex items-start gap-1.5 text-sm font-medium text-red-700">
           <Icon name="alert" className="mt-px size-4 shrink-0" />
           {error}
         </p>
@@ -92,7 +92,7 @@ export function TextField({
         aria-required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
-        className={cn(control(error), type === "date" && "[color-scheme:dark]")}
+        className={control(error)}
       />
       <HintAndError id={id} hint={hint} error={error} />
     </div>
@@ -136,7 +136,7 @@ export function TextAreaField({
         <div className="min-w-0">
           <HintAndError id={id} hint={hint} error={error} />
         </div>
-        <p className={cn("mt-2 shrink-0 text-sm", value.length > maxLength ? "text-red-300" : "text-slate-500")}>
+        <p className={cn("mt-2 shrink-0 text-sm", value.length > maxLength ? "text-red-700" : "text-body")}>
           {value.length}/{maxLength}
         </p>
       </div>
@@ -175,7 +175,7 @@ export function SelectField({
           aria-required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, hint, error)}
-          className={cn(control(error), "appearance-none pr-11 [&>option]:bg-navy-900", !value && "text-slate-400")}
+          className={cn(control(error), "appearance-none pr-11", !value && "text-body")}
         >
           <option value="" disabled>
             {placeholder}
@@ -188,7 +188,7 @@ export function SelectField({
         </select>
         <Icon
           name="chevronDown"
-          className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-slate-400"
+          className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-body"
         />
       </div>
       <HintAndError id={id} hint={hint} error={error} />
@@ -214,10 +214,10 @@ export function RadioGroupField({
 }) {
   return (
     <fieldset aria-describedby={describedBy(id, hint, error)} aria-required={required}>
-      <legend className="mb-2 font-medium text-white">
+      <legend className="mb-2 font-medium text-heading">
         {label}
         {required && (
-          <span className="ml-1 text-saffron-400" aria-hidden="true">
+          <span className="ml-1 text-accent" aria-hidden="true">
             *
           </span>
         )}
@@ -227,12 +227,12 @@ export function RadioGroupField({
           <label
             key={o.value}
             className={cn(
-              "flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-saffron-400",
+              "flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-jodhpur-600",
               value === o.value
-                ? "border-saffron-400 bg-saffron-500/15 text-white"
+                ? "border-maroon-700 bg-sand-100 text-heading"
                 : error
-                  ? "border-red-400 text-slate-200"
-                  : "border-white/15 text-slate-200 hover:border-white/30",
+                  ? "border-red-700 text-heading"
+                  : "border-dusk-900/50 text-heading hover:border-dusk-900/80",
             )}
           >
             <input
@@ -243,7 +243,7 @@ export function RadioGroupField({
               checked={value === o.value}
               onChange={() => onChange(o.value)}
               onBlur={onBlur}
-              className="size-4 accent-saffron-500"
+              className="size-4 accent-maroon-700"
             />
             {o.label}
           </label>
@@ -275,7 +275,7 @@ export function CheckboxField({
         htmlFor={id}
         className={cn(
           "flex cursor-pointer items-start gap-3 rounded-xl border p-4",
-          error ? "border-red-400" : "border-white/15",
+          error ? "border-red-700" : "border-dusk-900/50",
         )}
       >
         <input
@@ -288,11 +288,11 @@ export function CheckboxField({
           aria-required="true"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-1 size-5 shrink-0 accent-saffron-500"
+          className="mt-1 size-5 shrink-0 accent-maroon-700"
         />
-        <span className="leading-relaxed text-slate-200">
+        <span className="leading-relaxed text-heading">
           {children}
-          <span className="ml-1 text-saffron-400" aria-hidden="true">
+          <span className="ml-1 text-accent" aria-hidden="true">
             *
           </span>
         </span>
@@ -332,13 +332,13 @@ export function ErrorSummary({
       ref={summaryRef}
       tabIndex={-1}
       role="alert"
-      className="rounded-xl border border-red-400/60 bg-red-500/10 p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 sm:p-5"
+      className="rounded-xl border border-red-700/40 bg-red-50 p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 sm:p-5"
     >
-      <p className="flex items-center gap-2 font-semibold text-white">
-        <Icon name="alert" className="size-5 text-red-300" />
+      <p className="flex items-center gap-2 font-semibold text-heading">
+        <Icon name="alert" className="size-5 text-red-700" />
         Please fix {errors.length === 1 ? "1 problem" : `${errors.length} problems`} before submitting:
       </p>
-      <ul className="mt-3 list-disc space-y-1 pl-6 text-red-200">
+      <ul className="mt-3 list-disc space-y-1 pl-6 text-red-800">
         {errors.map(([field, message]) => (
           <li key={field}>
             <a
@@ -347,7 +347,7 @@ export function ErrorSummary({
                 e.preventDefault();
                 document.getElementById(`${idPrefix}${field}`)?.focus();
               }}
-              className="block py-1 underline underline-offset-2 hover:text-white"
+              className="block py-1 underline underline-offset-2 hover:text-red-950"
             >
               {labels[field] ?? field}: {message}
             </a>

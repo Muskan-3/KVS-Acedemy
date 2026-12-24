@@ -32,7 +32,7 @@ function DisabledAction({ icon, label }: { icon: "phone" | "chat"; label: string
     <span
       aria-disabled="true"
       title="Placeholder: add the real number in src/config/site.ts"
-      className="inline-flex min-h-12 cursor-not-allowed items-center justify-center gap-2 rounded-full border-2 border-dashed border-saffron-400/60 px-6 font-display text-base font-semibold uppercase tracking-wider text-saffron-300/80"
+      className="inline-flex min-h-12 cursor-not-allowed items-center justify-center gap-2 rounded-full border-2 border-dashed border-accent/50 px-6 font-display text-base font-semibold uppercase tracking-wider text-accent"
     >
       <Icon name={icon} className="size-5" /> {label}: number coming soon
     </span>

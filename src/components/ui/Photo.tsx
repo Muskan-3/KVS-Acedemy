@@ -19,11 +19,11 @@ export function Photo({ image, sizes, className, eager }: Props) {
         role="img"
         aria-label={`${image.alt} (photo coming soon)`}
         className={cn(
-          "absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-navy-800 to-navy-900 text-slate-400",
+          "absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-sand-50 to-sand-100 text-body",
           className,
         )}
       >
-        <Icon name="camera" className="size-10 text-saffron-400/80" />
+        <Icon name="camera" className="size-10 text-accent" />
         <span className="font-display text-sm uppercase tracking-widest">Photo coming soon</span>
       </div>
     );

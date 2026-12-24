@@ -46,17 +46,20 @@ export default function BatchesPage() {
           )}
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {batches.map((batch) => (
-              <li key={batch.id} className="reveal flex flex-col rounded-2xl border border-white/10 bg-navy-900 p-6">
-                <h3 className="font-display text-2xl font-bold uppercase tracking-wide text-white">
+              <li
+                key={batch.id}
+                className="reveal flex flex-col rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 p-6"
+              >
+                <h3 className="font-display text-2xl font-semibold text-heading">
                   <PlaceholderText value={batch.name} />
                 </h3>
                 <dl className="mt-5 flex-1 space-y-4">
                   {rows.map((row) => (
                     <div key={row.key} className="flex items-start gap-3">
-                      <Icon name={row.icon} className="mt-0.5 size-5 shrink-0 text-saffron-400" />
+                      <Icon name={row.icon} className="mt-0.5 size-5 shrink-0 text-accent" />
                       <div>
-                        <dt className="text-sm text-slate-400">{row.label}</dt>
-                        <dd className="font-medium text-white">
+                        <dt className="text-sm text-body">{row.label}</dt>
+                        <dd className="font-medium text-heading">
                           <PlaceholderText value={batch[row.key]} />
                         </dd>
                       </div>
@@ -72,11 +75,11 @@ export default function BatchesPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="fees-title" className="border-y border-white/10 bg-navy-900 py-16 sm:py-20">
+      <section aria-labelledby="fees-title" className="bg-sand-100 py-16 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div className="space-y-6">
             <SectionHeading id="fees-title" eyebrow="Fees" title="About fees" />
-            <p className="text-slate-300">
+            <p className="text-body">
               <PlaceholderText value={feeNotes} />
             </p>
           </div>
@@ -84,8 +87,8 @@ export default function BatchesPage() {
             <SectionHeading eyebrow="Be ready" title="What to bring" />
             <ul className="space-y-3">
               {whatToBring.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-slate-200">
-                  <Icon name="check" className="mt-0.5 size-5 shrink-0 text-saffron-400" />
+                <li key={item} className="flex items-start gap-3 text-body">
+                  <Icon name="check" className="mt-0.5 size-5 shrink-0 text-accent" />
                   {item}
                 </li>
               ))}
@@ -96,20 +99,19 @@ export default function BatchesPage() {
 
       <section className="py-16 sm:py-20">
         <Container>
-          <div className="reveal flex flex-col items-start gap-6 rounded-3xl bg-saffron-500 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div
+            data-theme="dusk"
+            className="reveal flex flex-col items-start gap-6 rounded-3xl bg-jodhpur-700 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10"
+          >
             <div>
-              <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-navy-950 sm:text-3xl">
-                Not sure which batch?
-              </h2>
-              <p className="mt-2 text-navy-900">Get in touch and the coach will help you choose.</p>
+              <h2 className="font-display text-2xl font-semibold text-heading sm:text-3xl">Not sure which batch?</h2>
+              <p className="mt-2 text-sand-100">Get in touch and the coach will help you choose.</p>
             </div>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <ButtonLink href="/contact" variant="outlineDark">
+              <ButtonLink href="/contact" variant="outline">
                 Contact Us
               </ButtonLink>
-              <ButtonLink href="/register" variant="dark">
-                Register Now
-              </ButtonLink>
+              <ButtonLink href="/register">Register Now</ButtonLink>
             </div>
           </div>
         </Container>

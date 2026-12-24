@@ -61,7 +61,7 @@ export function RegistrationForm() {
       <SpamTrap inputRef={trapRef} />
 
       <fieldset className="space-y-6">
-        <legend className="mb-4 font-display text-xl font-semibold uppercase tracking-wide text-saffron-300">
+        <legend className="mb-4 font-display text-xl font-semibold text-accent">
           Player details
         </legend>
         <TextField
@@ -107,7 +107,7 @@ export function RegistrationForm() {
       </fieldset>
 
       <fieldset className="space-y-6">
-        <legend className="mb-4 font-display text-xl font-semibold uppercase tracking-wide text-saffron-300">
+        <legend className="mb-4 font-display text-xl font-semibold text-accent">
           Parent / guardian
         </legend>
         <div className="grid gap-6 sm:grid-cols-2">
@@ -163,8 +163,8 @@ export function RegistrationForm() {
           {submitting ? "Sending…" : "Submit registration"}
           <Icon name="arrowRight" className="size-5" />
         </button>
-        <p className="text-sm text-slate-400">
-          Fields marked <span className="text-saffron-400">*</span> are required.
+        <p className="text-sm text-body">
+          Fields marked <span className="text-accent">*</span> are required.
         </p>
       </div>
 

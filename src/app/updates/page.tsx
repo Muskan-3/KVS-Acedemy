@@ -23,12 +23,18 @@ export default function UpdatesPage() {
         image={images.updates}
       />
 
-      <nav aria-label="On this page" className="border-b border-white/10 bg-navy-950">
+      <nav aria-label="On this page" className="border-b border-sand-300/70">
         <Container className="flex gap-2 overflow-x-auto py-3">
-          <a href="#news" className="rounded-full border border-white/15 px-4 py-2 text-sm text-slate-200 hover:border-saffron-400 hover:text-white">
+          <a
+            href="#news"
+            className="rounded-full border border-sand-300 bg-white/70 px-4 py-2.5 text-sm text-heading hover:border-accent hover:text-accent"
+          >
             Announcements
           </a>
-          <a href="#tips" className="rounded-full border border-white/15 px-4 py-2 text-sm text-slate-200 hover:border-saffron-400 hover:text-white">
+          <a
+            href="#tips"
+            className="rounded-full border border-sand-300 bg-white/70 px-4 py-2.5 text-sm text-heading hover:border-accent hover:text-accent"
+          >
             Coach&apos;s tips
           </a>
         </Container>
@@ -39,21 +45,24 @@ export default function UpdatesPage() {
           <SectionHeading id="news-title" eyebrow="Announcements" title="Latest news" />
           <ol className="mt-10 space-y-5">
             {announcements.map((item, i) => (
-              <li key={i} className="reveal flex gap-4 rounded-2xl border border-white/10 bg-navy-900 p-5 sm:gap-5 sm:p-6">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-saffron-500 text-navy-950">
+              <li
+                key={i}
+                className="reveal flex gap-4 rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 p-5 sm:gap-5 sm:p-6"
+              >
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-saffron-500 text-dusk-900">
                   <Icon name="megaphone" />
                 </span>
                 <div className="min-w-0">
                   {item.date && (
-                    <p className="flex items-center gap-1.5 text-sm text-slate-400">
+                    <p className="flex items-center gap-1.5 text-sm text-body">
                       <Icon name="calendar" className="size-4" />
                       {isPlaceholder(item.date) ? <PlaceholderText value={item.date} /> : <time>{item.date}</time>}
                     </p>
                   )}
-                  <h3 className="mt-1 font-display text-xl font-semibold uppercase tracking-wide text-white">
+                  <h3 className="mt-1 font-display text-xl font-semibold text-heading">
                     <PlaceholderText value={item.title} />
                   </h3>
-                  <p className="mt-2 leading-relaxed text-slate-300">
+                  <p className="mt-2 leading-relaxed text-body">
                     <PlaceholderText value={item.body} />
                   </p>
                 </div>
@@ -63,7 +72,7 @@ export default function UpdatesPage() {
         </Container>
       </section>
 
-      <section id="tips" aria-labelledby="tips-title" className="scroll-mt-24 border-t border-white/10 bg-navy-900 py-16 sm:py-20">
+      <section id="tips" aria-labelledby="tips-title" className="scroll-mt-24 bg-sand-100 py-16 sm:py-20">
         <Container>
           <SectionHeading
             id="tips-title"
@@ -77,19 +86,19 @@ export default function UpdatesPage() {
           />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {tips.map((tip) => (
-              <li key={tip.title} className="reveal flex flex-col rounded-2xl border border-white/10 bg-navy-950/60 p-6">
+              <li key={tip.title} className="reveal flex flex-col rounded-2xl border border-sand-300/70 bg-sand-50 p-6">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="grid size-11 place-items-center rounded-xl bg-saffron-500/15 text-saffron-300">
+                  <span className="grid size-11 place-items-center rounded-xl bg-saffron-500/20 text-accent">
                     <Icon name="bulb" />
                   </span>
                   {tip.sample && (
-                    <span className="rounded-full border border-dashed border-saffron-400/70 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wider text-saffron-300">
+                    <span className="rounded-full border border-dashed border-accent/50 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wider text-accent">
                       Sample
                     </span>
                   )}
                 </div>
-                <h3 className="mt-4 font-display text-xl font-semibold uppercase tracking-wide text-white">{tip.title}</h3>
-                <p className="mt-2 leading-relaxed text-slate-300">{tip.body}</p>
+                <h3 className="mt-4 font-display text-xl font-semibold text-heading">{tip.title}</h3>
+                <p className="mt-2 leading-relaxed text-body">{tip.body}</p>
               </li>
             ))}
           </ul>

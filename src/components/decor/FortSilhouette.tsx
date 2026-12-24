@@ -74,7 +74,7 @@ export function FortSilhouette() {
       viewBox="0 0 1440 220"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
-      className="pointer-events-none block h-32 w-full sm:h-44 lg:h-56"
+      className="pointer-events-none block h-32 w-full sm:h-44 lg:aspect-[1440/220] lg:h-auto"
     >
       <path
         d="M0 176C120 150 210 168 320 148S520 150 640 140 900 146 1040 142 1290 158 1440 138V220H0Z"

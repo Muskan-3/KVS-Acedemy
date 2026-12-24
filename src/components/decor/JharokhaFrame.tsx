@@ -1,23 +1,33 @@
 import { cn } from "@/lib/cn";
 
-/** Scalloped arch opening, drawn on a 400 x 300 grid. */
-const ARCH =
-  "M20 301V128A30 30 0 0 1 48 86A34 34 0 0 1 96 54A36 36 0 0 1 150 34C176 32 192 26 200 10C208 26 224 32 250 34A36 36 0 0 1 304 54A34 34 0 0 1 352 86A30 30 0 0 1 380 128V301";
+/** Scalloped arch opening, drawn on a grid 400 wide and `height` tall. */
+const arch = (height: number) =>
+  `M20 ${height + 1}V128A30 30 0 0 1 48 86A34 34 0 0 1 96 54A36 36 0 0 1 150 34C176 32 192 26 200 10C208 26 224 32 250 34A36 36 0 0 1 304 54A34 34 0 0 1 352 86A30 30 0 0 1 380 128V${height + 1}`;
 
 /** Puts a jharokha (carved balcony window) arch around a photo; give the photo as children. */
-export function JharokhaFrame({ className, children }: { className?: string; children: React.ReactNode }) {
+export function JharokhaFrame({
+  portrait,
+  className,
+  children,
+}: {
+  portrait?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const height = portrait ? 500 : 300;
+  const opening = arch(height);
   return (
-    <div className={cn("relative aspect-[4/3] overflow-hidden bg-sand-200", className)}>
+    <div className={cn("relative overflow-hidden bg-sand-200", portrait ? "aspect-[4/5]" : "aspect-[4/3]", className)}>
       {children}
       <svg
-        viewBox="0 0 400 300"
+        viewBox={`0 0 400 ${height}`}
         preserveAspectRatio="none"
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px size-[calc(100%+2px)]"
       >
-        <path d={`M0 0H400V301H0Z${ARCH}Z`} fillRule="evenodd" className="fill-sand-200" />
-        <path d={ARCH} fill="none" strokeWidth="5" className="stroke-sand-50" />
-        <path d={ARCH} fill="none" strokeWidth="1.5" className="stroke-maroon-700/50" />
+        <path d={`M0 0H400V${height + 1}H0Z${opening}Z`} fillRule="evenodd" className="fill-sand-200" />
+        <path d={opening} fill="none" strokeWidth="5" className="stroke-sand-50" />
+        <path d={opening} fill="none" strokeWidth="1.5" className="stroke-maroon-700/50" />
         {[42, 358].map((x) => (
           <g key={x} className="fill-maroon-700/45">
             <circle cx={x} cy="36" r="3.5" />

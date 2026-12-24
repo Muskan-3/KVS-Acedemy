@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-3" aria-label={`${site.name}, ${site.city}: home`}>
-      <span className="grid size-10 place-items-center rounded-lg bg-saffron-500 font-display text-lg font-bold text-navy-950">
+      <span className="grid size-10 place-items-center rounded-lg bg-saffron-500 font-display text-lg font-bold text-dusk-900">
         {site.shortName}
       </span>
       <span className="leading-tight">
