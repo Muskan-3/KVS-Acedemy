@@ -1,7 +1,8 @@
 import Form from "next/form";
 import Link from "next/link";
 import { ActionButton } from "@/components/admin/ActionButton";
-import { AdminHeading, cardClasses, Empty, inputClasses, Pagination, StatusBadge } from "@/components/admin/parts";
+import { AdminPage } from "@/components/admin/AdminPage";
+import { cardClasses, Empty, inputClasses, Pagination, StatusBadge } from "@/components/admin/parts";
 import { smallButton } from "@/components/admin/smallButton";
 import { deleteStudent, setStudentStatus } from "@/lib/admin/actions";
 import {
@@ -21,7 +22,15 @@ export const metadata = { title: "Students" };
 const label = (options: ReadonlyArray<{ value: string; label: string }>, value: string) =>
   options.find((o) => o.value === value)?.label ?? value;
 
-export default async function StudentsPage({ searchParams }: PageProps<"/admin/students">) {
+export default function StudentsPage({ searchParams }: PageProps<"/admin/students">) {
+  return (
+    <AdminPage title="Students">
+      <Students searchParams={searchParams} />
+    </AdminPage>
+  );
+}
+
+async function Students({ searchParams }: Pick<PageProps<"/admin/students">, "searchParams">) {
   const params = await searchParams;
   const filters = parseStudentFilters(params);
   const page = parsePage(params);
@@ -31,12 +40,6 @@ export default async function StudentsPage({ searchParams }: PageProps<"/admin/s
 
   return (
     <>
-      <AdminHeading title="Students">
-        <a href={`/admin/students/export?${new URLSearchParams(query)}`} download className={smallButton()}>
-          Export CSV{filtered ? " (this filter)" : ""}
-        </a>
-      </AdminHeading>
-
       <Form
         key={JSON.stringify(filters)}
         action="/admin/students"
@@ -80,10 +83,15 @@ export default async function StudentsPage({ searchParams }: PageProps<"/admin/s
         </div>
       </Form>
 
-      <p className="mb-4 text-body">
-        {total} {total === 1 ? "student" : "students"}
-        {filtered && " found"}
-      </p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <p className="text-body">
+          {total} {total === 1 ? "student" : "students"}
+          {filtered && " found"}
+        </p>
+        <a href={`/admin/students/export?${new URLSearchParams(query)}`} download className={smallButton()}>
+          Export CSV{filtered ? " (this filter)" : ""}
+        </a>
+      </div>
       {students.length === 0 ? (
         <Empty>{filtered ? "No students match this search." : "No registrations yet."}</Empty>
       ) : (

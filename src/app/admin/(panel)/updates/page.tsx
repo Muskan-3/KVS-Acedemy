@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ActionButton } from "@/components/admin/ActionButton";
-import { AdminHeading, cardClasses, Empty, StatusBadge } from "@/components/admin/parts";
+import { AdminPage } from "@/components/admin/AdminPage";
+import { cardClasses, Empty, StatusBadge } from "@/components/admin/parts";
 import { PostForm } from "@/components/admin/PostForm";
 import { smallButton } from "@/components/admin/smallButton";
 import { deletePost } from "@/lib/admin/actions";
@@ -9,14 +10,21 @@ import { formatDay } from "@/lib/dates";
 
 export const metadata = { title: "Tips & news" };
 
-export default async function AdminUpdatesPage({ searchParams }: PageProps<"/admin/updates">) {
+export default function AdminUpdatesPage({ searchParams }: PageProps<"/admin/updates">) {
+  return (
+    <AdminPage title="Tips & news">
+      <Posts searchParams={searchParams} />
+    </AdminPage>
+  );
+}
+
+async function Posts({ searchParams }: Pick<PageProps<"/admin/updates">, "searchParams">) {
   const { edit } = await searchParams;
   const posts = await listPosts();
   const editing = posts.find((p) => p.id === edit);
 
   return (
     <>
-      <AdminHeading title="Tips & news" />
       <div className="grid items-start gap-8 lg:grid-cols-2">
         <section className={cardClasses}>
           <h2 className="mb-5 font-display text-xl font-semibold text-heading">{editing ? "Edit" : "Add new"}</h2>

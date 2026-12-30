@@ -1,17 +1,25 @@
 import Image from "next/image";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { GalleryUploadForm } from "@/components/admin/GalleryUploadForm";
-import { AdminHeading, cardClasses, Empty } from "@/components/admin/parts";
+import { AdminPage } from "@/components/admin/AdminPage";
+import { cardClasses, Empty } from "@/components/admin/parts";
 import { deleteGalleryPhoto } from "@/lib/admin/actions";
 import { listGalleryPhotos } from "@/lib/admin/data";
 
 export const metadata = { title: "Gallery" };
 
-export default async function AdminGalleryPage() {
+export default function AdminGalleryPage() {
+  return (
+    <AdminPage title="Gallery">
+      <Photos />
+    </AdminPage>
+  );
+}
+
+async function Photos() {
   const photos = await listGalleryPhotos();
   return (
     <>
-      <AdminHeading title="Gallery" />
       <div className="grid items-start gap-8 lg:grid-cols-2">
         <section className={cardClasses}>
           <h2 className="mb-5 font-display text-xl font-semibold text-heading">Add a photo</h2>

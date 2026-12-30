@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ActionButton } from "@/components/admin/ActionButton";
-import { AdminHeading, cardClasses, Empty, Pagination, StatusBadge } from "@/components/admin/parts";
+import { AdminPage } from "@/components/admin/AdminPage";
+import { cardClasses, Empty, Pagination, StatusBadge } from "@/components/admin/parts";
 import { smallButton } from "@/components/admin/smallButton";
 import { Icon } from "@/components/ui/Icon";
 import { site, whatsappHref } from "@/config/site";
@@ -10,7 +11,15 @@ import { formatDateTime } from "@/lib/dates";
 
 export const metadata = { title: "Messages" };
 
-export default async function MessagesPage({ searchParams }: PageProps<"/admin/messages">) {
+export default function MessagesPage({ searchParams }: PageProps<"/admin/messages">) {
+  return (
+    <AdminPage title="Messages">
+      <Messages searchParams={searchParams} />
+    </AdminPage>
+  );
+}
+
+async function Messages({ searchParams }: Pick<PageProps<"/admin/messages">, "searchParams">) {
   const params = await searchParams;
   const status = parseMessageStatus(params);
   const page = parsePage(params);
@@ -18,7 +27,6 @@ export default async function MessagesPage({ searchParams }: PageProps<"/admin/m
 
   return (
     <>
-      <AdminHeading title="Messages" />
       <nav aria-label="Filter messages" className="mb-6 flex flex-wrap gap-2">
         {(["", ...messageStatuses] as const).map((s) => (
           <Link

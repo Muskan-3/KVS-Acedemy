@@ -6,15 +6,6 @@ export const cardClasses = "rounded-2xl border border-sand-300/70 bg-white/70 p-
 export const inputClasses =
   "block min-h-11 w-full rounded-xl border border-dusk-900/50 bg-white px-3 text-base text-dusk-900 focus:border-jodhpur-600";
 
-export function AdminHeading({ title, children }: { title: string; children?: React.ReactNode }) {
-  return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-      <h1 className="font-display text-3xl font-semibold text-heading">{title}</h1>
-      {children}
-    </div>
-  );
-}
-
 const statusColors: Record<string, string> = {
   pending: "bg-saffron-500/25 text-dusk-900",
   new: "bg-saffron-500/25 text-dusk-900",

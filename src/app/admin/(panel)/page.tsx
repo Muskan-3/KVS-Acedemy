@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AdminHeading, cardClasses } from "@/components/admin/parts";
+import { AdminPage } from "@/components/admin/AdminPage";
+import { cardClasses } from "@/components/admin/parts";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getDashboard } from "@/lib/admin/data";
 import { formatDay } from "@/lib/dates";
@@ -7,7 +8,15 @@ import { batchOptions } from "@/lib/forms/registration";
 
 export const metadata = { title: "Dashboard" };
 
-export default async function DashboardPage() {
+export default function DashboardPage() {
+  return (
+    <AdminPage title="Dashboard">
+      <Dashboard />
+    </AdminPage>
+  );
+}
+
+async function Dashboard() {
   const admin = await requireAdmin();
   const d = await getDashboard();
   const stats = [
@@ -19,7 +28,6 @@ export default async function DashboardPage() {
   ];
   return (
     <>
-      <AdminHeading title="Dashboard" />
       <p className="mb-6 text-body">
         <span lang="hi" className="font-deva font-semibold text-accent">
           खम्मा घणी
