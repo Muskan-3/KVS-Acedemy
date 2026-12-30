@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Laila, Oswald } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -29,11 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main" data-theme="sand" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

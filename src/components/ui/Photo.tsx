@@ -37,6 +37,7 @@ export function Photo({ image, sizes, className, eager }: Props) {
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
       className={cn("object-cover", className)}
+      style={{ objectPosition: image.position }}
     />
   );
 }

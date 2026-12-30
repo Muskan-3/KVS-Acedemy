@@ -71,7 +71,7 @@ export function TextField({
   value: string;
   onChange: (value: string) => void;
   onBlur: () => void;
-  type?: "text" | "tel" | "email" | "date";
+  type?: "text" | "tel" | "email" | "date" | "password";
   autoComplete?: string;
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
   maxLength?: number;

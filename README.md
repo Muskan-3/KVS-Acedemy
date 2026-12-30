@@ -1,39 +1,56 @@
-#check it out: https://kvs-acedemy.onrender.com
+# KVS Kabaddi Academy
 
+Live site: https://kvs-acedemy.onrender.com
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Website and admin panel for KVS Kabaddi Academy, Jodhpur. Built with Next.js, Tailwind CSS and Supabase.
 
-## Getting Started
+## Set up
 
-First, run the development server:
+1. Run `npm install`.
+2. Copy `.env.example` to `.env.local` and fill in both values.
+3. In Supabase, open **SQL Editor**, then run `supabase/schema.sql` once, followed by `supabase/admin.sql`.
+4. In Supabase, open **Authentication > Sign In / Providers** and turn off **Allow new users to sign up**.
+5. Create an admin (below), then run `npm run dev` and open http://localhost:3000.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Admins
+
+The admin panel is at `/admin`. An admin needs a Supabase login **and** a row in the `admins` table.
+
+**Create:** in **Authentication > Users**, choose **Add user > Create new user**, enter an email and a strong password,
+and tick **Auto Confirm User**. Then run this in the SQL Editor:
+
+```sql
+insert into public.admins (user_id, name)
+select id, 'Admin name' from auth.users where email = 'admin@example.com';
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Change:** admins change their own password at `/admin/account`. To change the name shown:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sql
+update public.admins set name = 'New name'
+where user_id = (select id from auth.users where email = 'admin@example.com');
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If a password is forgotten, or the email must change, delete the user in **Authentication > Users** and create it again.
 
-## Learn More
+**Remove:** this blocks access at once. Then delete the user in **Authentication > Users**.
 
-To learn more about Next.js, take a look at the following resources:
+```sql
+delete from public.admins
+where user_id = (select id from auth.users where email = 'admin@example.com');
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where to edit content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| What | Where |
+| --- | --- |
+| Phone, address, email, hours, coach name | `src/config/site.ts` |
+| Batches and fees | `src/content/batches.ts` |
+| Achievements | `src/content/achievements.ts` |
+| Built-in photos | `src/config/images.ts` |
+| Tips, announcements, extra gallery photos | `/admin` |
 
-## Deploy on Vercel
+Values in `[square brackets]` are placeholders and are marked on the site.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The files in `public/images/academy` are not in git until parents' permission is confirmed. Without them the site still
+works and leaves those photos out.

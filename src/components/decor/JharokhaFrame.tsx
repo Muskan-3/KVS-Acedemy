@@ -7,17 +7,22 @@ const arch = (height: number) =>
 /** Puts a jharokha (carved balcony window) arch around a photo; give the photo as children. */
 export function JharokhaFrame({
   portrait,
+  ratio,
   className,
   children,
 }: {
   portrait?: boolean;
+  /** Width divided by height, to fit a photo exactly instead of cropping it to 4:3 or 4:5. */
+  ratio?: number;
   className?: string;
   children: React.ReactNode;
 }) {
   const height = portrait ? 500 : 300;
   const opening = arch(height);
   return (
-    <div className={cn("relative overflow-hidden bg-sand-200", portrait ? "aspect-[4/5]" : "aspect-[4/3]", className)}>
+    <div className={cn("relative overflow-hidden bg-sand-200", portrait ? "aspect-[4/5]" : "aspect-[4/3]", className)}
+      style={{ aspectRatio: ratio }}
+    >
       {children}
       <svg
         viewBox={`0 0 400 ${height}`}

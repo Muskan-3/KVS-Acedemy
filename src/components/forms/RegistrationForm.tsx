@@ -156,6 +156,13 @@ export function RegistrationForm() {
           I am the player&apos;s parent or guardian. I give consent for them to join training at the academy and
           confirm the details above are correct.
         </CheckboxField>
+        <p className="text-sm text-body">
+          Read{" "}
+          <a href="#privacy" className="text-accent underline">
+            how we use these details
+          </a>
+          .
+        </p>
       </fieldset>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">

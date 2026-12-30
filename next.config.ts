@@ -1,9 +1,14 @@
 import type { NextConfig } from "next";
 
+const supabaseUrl = process.env.SUPABASE_URL;
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Photos uploaded in the admin panel.
+    remotePatterns: supabaseUrl ? [new URL("/storage/v1/object/public/gallery/**", supabaseUrl)] : [],
+  },
   turbopack: {
     rules: {
       "*.css": {

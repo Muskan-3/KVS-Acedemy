@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import { supabaseEnv } from "./env";
 
 /**
  * Supabase client using the secret key, which bypasses Row Level Security.
@@ -7,10 +8,6 @@ import { createClient } from "@supabase/supabase-js";
  * a browser component ever imports this file.
  */
 export function createServerSupabase() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
-  if (!url || !key) {
-    throw new Error("SUPABASE_URL or SUPABASE_SECRET_KEY is missing. Add both to .env.local and restart the server.");
-  }
+  const { url, key } = supabaseEnv();
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }

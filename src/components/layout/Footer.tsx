@@ -59,12 +59,9 @@ export function Footer() {
             <p>
               © {site.name}, {site.city}
             </p>
-            <p>
-              Photos are free-licensed stock images, not of the academy.{" "}
-              <Link href="/credits" className="underline hover:text-white">
-                Photo credits
-              </Link>
-            </p>
+            <Link href="/register#privacy" className="underline hover:text-white">
+              How we use registration details
+            </Link>
           </Container>
         </div>
       </div>

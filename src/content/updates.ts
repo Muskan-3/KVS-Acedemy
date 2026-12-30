@@ -1,8 +1,7 @@
 /**
- * Coach's tips and announcements, newest first.
- * Values in [square brackets] are placeholders. Tips marked `sample: true` are
- * general kabaddi advice written as examples: have the coach check, reword or
- * replace them, then set `sample: false`.
+ * Sample tips and announcements. The Tips & News page shows them only until the
+ * first real tip (or announcement) is published at /admin/updates.
+ * Values in [square brackets] are placeholders.
  */
 export type Tip = { title: string; body: string; sample: boolean };
 

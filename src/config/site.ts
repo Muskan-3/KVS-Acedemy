@@ -24,6 +24,9 @@ export const site = {
   mapQuery: "Jodhpur, Rajasthan",
 } as const;
 
+/** Shown in the privacy note on the Register page. */
+export const retentionPeriod = "[Time period, to be decided by the academy]";
+
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },

@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original photos from the client (private, never commit)
+/client-photos/
+
+# processed academy photos: local only until parents' permission is confirmed.
+# Delete the next line to allow them to be committed.
+/public/images/academy/

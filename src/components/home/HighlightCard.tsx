@@ -10,7 +10,7 @@ export type Highlight = {
   text: string;
   cta: string;
   icon: IconName;
-  image: SiteImage;
+  image?: SiteImage;
 };
 
 export function HighlightCard({ href, title, text, cta, icon, image }: Highlight) {
@@ -21,11 +21,17 @@ export function HighlightCard({ href, title, text, cta, icon, image }: Highlight
     >
       <div className="relative">
         <JharokhaFrame>
-          <Photo
-            image={image}
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-            className="transition duration-500 group-hover:scale-[1.03]"
-          />
+          {image?.src ? (
+            <Photo
+              image={image}
+              sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+              className="transition duration-500 group-hover:scale-[1.03]"
+            />
+          ) : (
+            <div className="bandhani absolute! inset-0 grid place-items-center bg-sand-50 text-jodhpur-600">
+              <Icon name={icon} className="size-20" />
+            </div>
+          )}
         </JharokhaFrame>
         <span className="absolute -bottom-5 left-5 grid size-11 place-items-center rounded-full border-4 border-sand-50 bg-saffron-500 text-dusk-900">
           <Icon name={icon} className="size-6" />
