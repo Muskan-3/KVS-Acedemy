@@ -52,5 +52,5 @@ where user_id = (select id from auth.users where email = 'admin@example.com');
 
 Values in `[square brackets]` are placeholders and are marked on the site.
 
-The files in `public/images/academy` are not in git until parents' permission is confirmed. Without them the site still
-works and leaves those photos out.
+Only add photos to `public/images/academy` that everyone shown, or a parent for anyone under 18, has agreed to publish.
+Original files belong in `client-photos`, which git ignores.

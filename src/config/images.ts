@@ -5,9 +5,9 @@ import path from "node:path";
  * The academy photos built into the site. (Photos added in the admin panel are
  * stored in Supabase and appear on the Gallery page by themselves.)
  *
- * The files live in /public/images/academy, which git ignores until parents'
- * permission is confirmed. A photo whose file is missing, for example on the
- * live site, is replaced by a pattern or simply left out.
+ * The files live in /public/images/academy. Only add photos that everyone shown,
+ * or a parent for anyone under 18, has agreed to publish. A photo whose file is
+ * missing is replaced by a pattern or simply left out.
  *
  * Do not put players' names in `alt`: it is also shown as the gallery caption.
  */
