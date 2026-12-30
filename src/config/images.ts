@@ -9,7 +9,7 @@ import path from "node:path";
  * or a parent for anyone under 18, has agreed to publish. A photo whose file is
  * missing is replaced by a pattern or simply left out.
  *
- * Do not put players' names in `alt`: it is also shown as the gallery caption.
+ * `alt` describes the photo for screen readers. Do not put players' names in it.
  */
 export type SiteImage = {
   src: string | null;

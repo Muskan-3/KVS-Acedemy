@@ -70,7 +70,7 @@ export function GalleryUploadForm() {
         onChange={setAlt}
         onBlur={() => {}}
         maxLength={200}
-        hint="Shown under the photo. Say what is happening; leave out children's names."
+        hint="Read aloud to visitors who can't see the photo. Say what is happening; leave out children's names."
       />
       <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-dusk-900/50 p-4 text-heading">
         <input type="checkbox" name="permission" required className="mt-0.5 size-5 shrink-0 accent-maroon-700" />

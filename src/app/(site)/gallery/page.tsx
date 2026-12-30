@@ -41,7 +41,7 @@ export default async function GalleryPage() {
               const portrait = photo.height > photo.width;
               return (
                 <li key={photo.src} className={cn("reveal", !portrait && "sm:col-span-2")}>
-                  <figure className="overflow-hidden rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40">
+                  <div className="overflow-hidden rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40">
                     <JharokhaFrame portrait={portrait} ratio={photo.width / photo.height}>
                       <Photo
                         image={photo}
@@ -52,8 +52,7 @@ export default async function GalleryPage() {
                         }
                       />
                     </JharokhaFrame>
-                    <figcaption className="p-4 text-sm leading-snug text-body [overflow-wrap:anywhere]">{photo.alt}</figcaption>
-                  </figure>
+                  </div>
                 </li>
               );
             })}
