@@ -9,6 +9,7 @@ const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/students", label: "Students" },
   { href: "/admin/messages", label: "Messages" },
+  { href: "/admin/chats", label: "Chats" },
   { href: "/admin/updates", label: "Tips & news" },
   { href: "/admin/gallery", label: "Gallery" },
   { href: "/admin/account", label: "Password" },

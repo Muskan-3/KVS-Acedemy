@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, site } from "@/config/site";
+import { isPlaceholder, navLinks, site, telHref } from "@/config/site";
 import { FortSilhouette } from "../decor/FortSilhouette";
 import { Greeting } from "../decor/Greeting";
 import { Container } from "../ui/Container";
@@ -7,10 +7,10 @@ import { Icon, type IconName } from "../ui/Icon";
 import { PlaceholderText } from "../ui/PlaceholderText";
 import { Logo } from "./Logo";
 
-const contactRows: Array<{ icon: IconName; label: string; value: string }> = [
-  { icon: "mapPin", label: "Address", value: site.address },
-  { icon: "phone", label: "Phone", value: site.phone },
-  { icon: "mail", label: "Email", value: site.email },
+const contactRows: Array<{ icon: IconName; label: string; value: string; href?: string | null }> = [
+  { icon: "mapPin", label: "Address", value: site.address, href: site.mapUrl },
+  { icon: "phone", label: "Phone", value: site.phone, href: telHref(site.phone) },
+  { icon: "mail", label: "Email", value: site.email, href: `mailto:${site.email}` },
 ];
 
 export function Footer() {
@@ -44,9 +44,15 @@ export function Footer() {
               {contactRows.map((row) => (
                 <li key={row.label} className="flex gap-3">
                   <Icon name={row.icon} className="mt-0.5 size-5 shrink-0 text-saffron-400" />
-                  <span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">
                     <span className="sr-only">{row.label}: </span>
-                    <PlaceholderText value={row.value} />
+                    {row.href && !isPlaceholder(row.value) ? (
+                      <a href={row.href} className="hover:text-white hover:underline">
+                        {row.value}
+                      </a>
+                    ) : (
+                      <PlaceholderText value={row.value} />
+                    )}
                   </span>
                 </li>
               ))}
@@ -60,7 +66,7 @@ export function Footer() {
               © {site.name}, {site.city}
             </p>
             <Link href="/register#privacy" className="underline hover:text-white">
-              How we use registration details
+              How we use your details
             </Link>
           </Container>
         </div>

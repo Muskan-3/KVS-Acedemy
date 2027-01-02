@@ -11,25 +11,25 @@ const highlights: Highlight[] = [
   {
     href: "/about",
     title: "About the Academy",
-    text: "Who we are, how we train, and the coach behind every session.",
+    text: "Who we are, how we train, and the coaches behind every session.",
     cta: "About us",
     icon: "users",
     image: images.aboutAcademy,
   },
   {
     href: "/batches",
-    title: "Batches & Fees",
-    text: "Training timings, age groups and fees, all in one place.",
+    title: "Training Batches",
+    text: "Ask about our batches, and see what to bring to training.",
     cta: "See batches",
-    icon: "clock",
+    icon: "users",
     image: images.batches,
   },
   {
     href: "/gallery",
-    title: "Gallery & Achievements",
-    text: "Photos from training and matches, and the results our players earn.",
+    title: "Gallery",
+    text: "Photos from training and matches.",
     cta: "View gallery",
-    icon: "trophy",
+    icon: "camera",
     image: images.gallery,
   },
   {
@@ -43,7 +43,7 @@ const highlights: Highlight[] = [
   {
     href: "/register",
     title: "Register",
-    text: "Sign up a new player: choose a batch and share a few details.",
+    text: "Sign up a new player by sharing a few details.",
     cta: "Register now",
     icon: "clipboard",
     image: images.register,
@@ -51,14 +51,14 @@ const highlights: Highlight[] = [
   {
     href: "/contact",
     title: "Contact",
-    text: "Call, WhatsApp or send a message, and find the training ground on the map.",
+    text: "Call, WhatsApp or send a message, and find us on the map.",
     cta: "Get in touch",
     icon: "phone",
   },
 ];
 
 const steps = [
-  { title: "Pick a batch", text: "Check timings and age groups to find the right fit." },
+  { title: "Talk to us", text: "Call or WhatsApp the academy to ask about batches." },
   { title: "Register", text: "Fill in the player's details, with a parent's consent." },
   { title: "Start training", text: "Come to the ground and take your first raid." },
 ];
@@ -75,7 +75,7 @@ export default function HomePage() {
             id="highlights-title"
             eyebrow="Explore the academy"
             title="Everything you need, in one place"
-            intro={`From batch timings to the coach's tips: here is what you'll find at ${site.name}.`}
+            intro={`From our coaches to training tips: here is what you'll find at ${site.name}.`}
           />
           <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {highlights.map((item) => (

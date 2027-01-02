@@ -13,18 +13,38 @@ export const site = {
   description:
     "Kabaddi coaching in Jodhpur for young players and beginners: fitness, raiding, defence and match play.",
 
-  phone: "[Academy phone number]",
-  whatsapp: "[WhatsApp number]",
-  email: "[Academy email]",
-  address: "[Training ground address, Jodhpur]",
-  hours: "[Office / enquiry hours]",
-  coachName: "[Head coach name]",
+  contactPerson: "Surendra Singh Bhati",
+  phone: "+91 82908 44092",
+  whatsapp: "+91 82908 44092",
+  email: "kvsacademyofficial@gmail.com",
+  address: "Tulsi Chorah, Digadi, Jodhpur 342015",
+  /** When the academy answers enquiries. These are not training timings. */
+  hours: "8 AM to 5 PM",
 
-  /** What the contact-page map shows. Replace with the exact ground address once known. */
-  mapQuery: "Jodhpur, Rajasthan",
+  /** `photo` is the coach's key in images.coaches, in src/config/images.ts. */
+  coaches: [
+    {
+      name: "Surendra Singh",
+      photo: "surendraSingh",
+      qualification: "M.P.Ed, B.P.Ed, NIS qualified",
+      experience: "5 years",
+      specialization: "Chain Hold, Bonus, Hand Touch, Toe Touch",
+    },
+    {
+      name: "Rajendra Bhakar",
+      photo: "rajendraBhakar",
+      qualification: "10+ National Games experience",
+      experience: "2 years",
+      specialization: "Ankle Hold, Back Hold, Running Kick, Double Thigh",
+    },
+  ],
+
+  /** The academy's own Google Maps link, and the name of the place it opens (used for the map on the Contact page). */
+  mapUrl: "https://maps.app.goo.gl/Le3xqyA9wAM9GmoA7",
+  mapQuery: "Kvs kabaddi academy, Siriyade Gaon, Rajasthan 342015",
 } as const;
 
-/** Shown in the privacy note on the Register page. */
+/** Shown in the privacy note on the Register page, which also covers the chat. */
 export const retentionPeriod = "[Time period, to be decided by the academy]";
 
 export const navLinks = [
@@ -34,6 +54,7 @@ export const navLinks = [
   { href: "/gallery", label: "Gallery" },
   { href: "/updates", label: "Tips & News" },
   { href: "/contact", label: "Contact" },
+  { href: "/chat", label: "Chat" },
 ] as const;
 
 export function isPlaceholder(value: string): boolean {
@@ -65,8 +86,4 @@ export function whatsappHref(value: string): string | null {
 
 export function mapEmbedSrc(): string {
   return `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`;
-}
-
-export function mapLinkHref(): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
 }

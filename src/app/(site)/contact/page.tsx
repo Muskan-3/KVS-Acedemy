@@ -5,18 +5,19 @@ import { Container } from "@/components/ui/Container";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PlaceholderText } from "@/components/ui/PlaceholderText";
-import { isPlaceholder, mapEmbedSrc, mapLinkHref, site } from "@/config/site";
+import { isPlaceholder, mapEmbedSrc, site, telHref, whatsappHref } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Call, WhatsApp or message ${site.name}, ${site.city}, and find the training ground.`,
+  description: `Call, WhatsApp or message ${site.name}, ${site.city}, and find us on the map.`,
 };
 
-const details: Array<{ icon: IconName; label: string; value: string }> = [
-  { icon: "phone", label: "Phone", value: site.phone },
-  { icon: "chat", label: "WhatsApp", value: site.whatsapp },
-  { icon: "mail", label: "Email", value: site.email },
-  { icon: "mapPin", label: "Training ground", value: site.address },
+const details: Array<{ icon: IconName; label: string; value: string; href?: string | null }> = [
+  { icon: "users", label: "Contact person", value: site.contactPerson },
+  { icon: "phone", label: "Phone", value: site.phone, href: telHref(site.phone) },
+  { icon: "chat", label: "WhatsApp", value: site.whatsapp, href: whatsappHref(site.whatsapp) },
+  { icon: "mail", label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { icon: "mapPin", label: "Address", value: site.address },
   { icon: "clock", label: "Enquiry hours", value: site.hours },
 ];
 
@@ -44,8 +45,8 @@ export default function ContactPage() {
                   <div className="min-w-0">
                     <dt className="text-sm text-body">{d.label}</dt>
                     <dd className="break-words text-heading">
-                      {d.label === "Email" && !isPlaceholder(d.value) ? (
-                        <a href={`mailto:${d.value}`} className="underline hover:text-accent">
+                      {d.href && !isPlaceholder(d.value) ? (
+                        <a href={d.href} className="underline hover:text-accent">
                           {d.value}
                         </a>
                       ) : (
@@ -73,7 +74,7 @@ export default function ContactPage() {
               Find us
             </h2>
             <a
-              href={mapLinkHref()}
+              href={site.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-accent underline-offset-4 hover:underline"
@@ -81,17 +82,9 @@ export default function ContactPage() {
               Open in Google Maps <Icon name="external" className="size-4" />
             </a>
           </div>
-          {isPlaceholder(site.address) && (
-            <p className="mt-3 text-sm text-body">
-              <span className="rounded border border-dashed border-accent/50 px-1.5 py-0.5 text-accent">
-                Placeholder
-              </span>{" "}
-              The map shows {site.city} until the training ground address is added.
-            </p>
-          )}
           <div className="mt-5 overflow-hidden rounded-2xl border border-sand-300/70">
             <iframe
-              title={`Map of ${site.mapQuery}`}
+              title={`Map showing ${site.name}`}
               src={mapEmbedSrc()}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

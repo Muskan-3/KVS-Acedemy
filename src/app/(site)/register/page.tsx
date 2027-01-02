@@ -46,6 +46,14 @@ export default function RegisterPage() {
                 on this website; they are never shown to visitors.
               </li>
               <li>
+                <strong className="text-heading">Academy admins can read all chats.</strong> Other students and parents
+                can&apos;t see your chat.
+              </li>
+              <li>
+                If you use the chat, we also store the parent&apos;s and student&apos;s names, age, phone number and
+                consent, the messages, and the name, email address and profile picture link from your Google account.
+              </li>
+              <li>
                 Registering does not give permission to publish photos of the player. The academy asks for that
                 separately.
               </li>

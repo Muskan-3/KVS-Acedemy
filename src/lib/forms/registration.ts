@@ -24,6 +24,8 @@ export type RegistrationValues = {
   consent: boolean;
 };
 
+export const NOT_SURE_BATCH = "not-sure";
+
 export const emptyRegistration: RegistrationValues = {
   studentName: "",
   dateOfBirth: "",
@@ -31,7 +33,8 @@ export const emptyRegistration: RegistrationValues = {
   parentName: "",
   parentPhone: "",
   address: "",
-  batch: "",
+  // The form asks for a batch only when there are batches to choose from.
+  batch: batches.length > 0 ? "" : NOT_SURE_BATCH,
   experience: "",
   message: "",
   consent: false,
@@ -48,8 +51,6 @@ export const experienceOptions = [
   { value: "casual", label: "Played at school or in the neighbourhood" },
   { value: "competitive", label: "Played in tournaments (district level or above)" },
 ] as const;
-
-export const NOT_SURE_BATCH = "not-sure";
 
 export const batchOptions = [
   ...batches.map((b) => ({

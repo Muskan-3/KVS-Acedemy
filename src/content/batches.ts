@@ -1,7 +1,9 @@
 /**
- * Training batches. Values in [square brackets] are placeholders: replace them
- * with the real details. Add or remove entries as needed; the Batches page and
- * the batch list on the Register form both read from here.
+ * Training batches. While this list is empty, the Batches page asks visitors to
+ * call or WhatsApp, and the Register form leaves out the batch question. Add the
+ * academy's real batches here and both appear by themselves. Example:
+ *
+ * { id: "batch-1", name: "…", ageGroup: "…", days: "…", time: "…", fee: "…" }
  */
 export type Batch = {
   id: string;
@@ -12,34 +14,10 @@ export type Batch = {
   fee: string;
 };
 
-export const batches: Batch[] = [
-  {
-    id: "batch-1",
-    name: "[Batch 1]",
-    ageGroup: "[Age group]",
-    days: "[Training days]",
-    time: "[Start time – end time]",
-    fee: "[Monthly fee in ₹]",
-  },
-  {
-    id: "batch-2",
-    name: "[Batch 2]",
-    ageGroup: "[Age group]",
-    days: "[Training days]",
-    time: "[Start time – end time]",
-    fee: "[Monthly fee in ₹]",
-  },
-  {
-    id: "batch-3",
-    name: "[Batch 3]",
-    ageGroup: "[Age group]",
-    days: "[Training days]",
-    time: "[Start time – end time]",
-    fee: "[Monthly fee in ₹]",
-  },
-];
+export const batches: Batch[] = [];
 
-export const feeNotes = "[Fee details: admission fee, how and when fees are paid, any sibling discounts]";
+/** Admission fee, how fees are paid and so on. The fees section is hidden while this is empty. */
+export const feeNotes: string = "";
 
 /** General kit advice; not academy-specific facts. */
 export const whatToBring = [

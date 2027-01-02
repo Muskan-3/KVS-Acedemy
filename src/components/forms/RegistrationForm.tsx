@@ -1,5 +1,6 @@
 "use client";
 
+import { batches } from "@/content/batches";
 import {
   batchOptions,
   emptyRegistration,
@@ -95,15 +96,17 @@ export function RegistrationForm() {
           onChange={update("gender")}
           options={genderOptions}
         />
-        <SelectField
-          {...field("batch")}
-          required
-          value={v.batch}
-          onChange={update("batch")}
-          options={batchOptions}
-          placeholder="Choose a batch"
-          hint="See the Batches page for timings and age groups."
-        />
+        {batches.length > 0 && (
+          <SelectField
+            {...field("batch")}
+            required
+            value={v.batch}
+            onChange={update("batch")}
+            options={batchOptions}
+            placeholder="Choose a batch"
+            hint="See the Batches page for details."
+          />
+        )}
       </fieldset>
 
       <fieldset className="space-y-6">

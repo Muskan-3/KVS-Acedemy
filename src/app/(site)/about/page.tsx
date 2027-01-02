@@ -6,14 +6,13 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Photo } from "@/components/ui/Photo";
 import { PlaceholderBlock } from "@/components/ui/PlaceholderBlock";
-import { PlaceholderText } from "@/components/ui/PlaceholderText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { images } from "@/config/images";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.name}, ${site.city}, and its head coach.`,
+  description: `About ${site.name}, ${site.city}, and its coaches.`,
 };
 
 const focusAreas: Array<{ icon: IconName; title: string; text: string }> = [
@@ -22,6 +21,12 @@ const focusAreas: Array<{ icon: IconName; title: string; text: string }> = [
   { icon: "check", title: "Defence & tackling", text: "Chain work, holds and safe tackling technique." },
   { icon: "trophy", title: "Match play", text: "Rules, team strategy and practice matches." },
 ];
+
+const coachRows = [
+  { key: "qualification", label: "Qualification" },
+  { key: "experience", label: "Experience" },
+  { key: "specialization", label: "Specialization" },
+] as const;
 
 export default function AboutPage() {
   return (
@@ -70,21 +75,34 @@ export default function AboutPage() {
       </section>
 
       <section id="coach" aria-labelledby="coach-title" className="scroll-mt-24 py-16 sm:py-20">
-        <Container className="grid items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <JharokhaFrame portrait className="mx-auto w-full max-w-xs rounded-2xl md:max-w-sm">
-            <Photo image={images.coach} sizes="(min-width: 768px) 380px, 90vw" />
-          </JharokhaFrame>
-          <div className="space-y-6">
-            <SectionHeading id="coach-title" eyebrow="Head coach" title="Meet the coach" />
-            <p className="font-display text-2xl font-semibold text-heading">
-              <PlaceholderText value={site.coachName} />
-            </p>
-            <PlaceholderBlock>
-              Add the coach&apos;s background: playing career, coaching experience, certifications and how long they
-              have been coaching in {site.city}.
-            </PlaceholderBlock>
-            <PlaceholderBlock>Add a short message from the coach to players and parents.</PlaceholderBlock>
-          </div>
+        <Container>
+          <SectionHeading id="coach-title" eyebrow="Our coaches" title="Meet the coaches" />
+          <ul className="mt-10 grid gap-6 lg:grid-cols-2">
+            {site.coaches.map((coach) => (
+              <li
+                key={coach.name}
+                className="reveal flex flex-col gap-6 rounded-2xl border border-sand-300/70 bg-white/70 p-6 shadow-sm shadow-sand-300/40 sm:flex-row"
+              >
+                <JharokhaFrame portrait className="mx-auto w-full max-w-56 shrink-0 self-start rounded-xl sm:mx-0 sm:w-48">
+                  <Photo image={images.coaches[coach.photo]} sizes="224px" />
+                </JharokhaFrame>
+                <div className="min-w-0">
+                  <h3 className="font-display text-2xl font-semibold text-heading">{coach.name}</h3>
+                  <dl className="mt-4 space-y-3">
+                    {coachRows.map((row) => (
+                      <div key={row.key}>
+                        <dt className="text-sm text-body">{row.label}</dt>
+                        <dd className="font-medium text-heading">{coach[row.key]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <PlaceholderBlock className="mt-6">
+            Add a short message from the coaches to players and parents.
+          </PlaceholderBlock>
         </Container>
       </section>
 
@@ -96,7 +114,7 @@ export default function AboutPage() {
           >
             <div>
               <h2 className="font-display text-2xl font-semibold text-heading sm:text-3xl">Want to train with us?</h2>
-              <p className="mt-2 text-sand-100">Check the batch timings, then register a player.</p>
+              <p className="mt-2 text-sand-100">Ask us about batches, or register a player.</p>
             </div>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <ButtonLink href="/batches" variant="outline">

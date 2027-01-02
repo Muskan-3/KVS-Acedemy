@@ -13,8 +13,8 @@ import { cn } from "@/lib/cn";
 import { getGalleryUploads } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Gallery & Achievements",
-  description: `Photos and achievements from ${site.name}, ${site.city}.`,
+  title: "Gallery",
+  description: `Photos from ${site.name}, ${site.city}.`,
 };
 
 export default async function GalleryPage() {
@@ -27,8 +27,8 @@ export default async function GalleryPage() {
     <>
       <PageHeader
         eyebrow="Gallery"
-        title="Gallery & achievements"
-        intro="Moments from the court, and the results our players work for."
+        title="Photo gallery"
+        intro="Moments from the court and the academy."
         image={images.gallery}
       />
 
@@ -60,12 +60,10 @@ export default async function GalleryPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="achievements-title" className="bg-sand-100 py-16 sm:py-20">
-        <Container>
-          <SectionHeading id="achievements-title" eyebrow="Achievements" title="Results & honours" />
-          {achievements.length === 0 ? (
-            <p className="mt-8 text-lg text-body">Achievements coming soon.</p>
-          ) : (
+      {achievements.length > 0 && (
+        <section aria-labelledby="achievements-title" className="bg-sand-100 py-16 sm:py-20">
+          <Container>
+            <SectionHeading id="achievements-title" eyebrow="Achievements" title="Results & honours" />
             <ol className="mt-10 grid gap-5 md:grid-cols-3">
               {achievements.map((a, i) => (
                 <li key={i} className="reveal rounded-2xl border border-sand-300/70 bg-sand-50 p-6">
@@ -84,9 +82,9 @@ export default async function GalleryPage() {
                 </li>
               ))}
             </ol>
-          )}
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
     </>
   );
 }

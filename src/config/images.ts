@@ -80,8 +80,11 @@ export const images = {
   hero: photos.jackets,
   aboutHeader: photos.fortVisit,
   aboutAcademy: photos.trainingLaugh,
-  /** Add a photo here once the academy confirms who the head coach is. */
-  coach: { src: null, alt: "Photo of the head coach", width: 1200, height: 1500 } as SiteImage,
+  /** No photos yet: each shows "Photo coming soon". To add one, use academyPhoto() as above. */
+  coaches: {
+    surendraSingh: { src: null, alt: "Coach Surendra Singh", width: 1200, height: 1500 } as SiteImage,
+    rajendraBhakar: { src: null, alt: "Coach Rajendra Bhakar", width: 1200, height: 1500 } as SiteImage,
+  },
   batches: photos.trainingMats,
   gallery: photos.teamTrophy,
   updates: photos.matchMoment,
