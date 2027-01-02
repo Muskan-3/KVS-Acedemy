@@ -16,7 +16,7 @@ export function SectionHeading({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className={cn("max-w-2xl bandhani", align === "center" && "mx-auto text-center")}>
+    <div className={cn("reveal max-w-2xl bandhani", align === "center" && "mx-auto text-center")}>
       {eyebrow && (
         <p className="mb-3 font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
       )}

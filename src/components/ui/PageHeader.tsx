@@ -24,7 +24,7 @@ export function PageHeader({
     <>
       <section className="overflow-hidden bg-sand-100">
         <Container className="flex items-center justify-between gap-10 py-9 md:py-8">
-          <div className="animate-fade-up">
+          <div>
             {greeting && <Greeting {...greeting} className="mb-4" />}
             <SectionHeading as="h1" eyebrow={eyebrow} title={title} intro={intro} />
           </div>

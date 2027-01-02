@@ -37,18 +37,19 @@ export default async function GalleryPage() {
           <SectionHeading id="photos-title" eyebrow="Photos" title="On the court" />
           {photos.length === 0 && <p className="mt-8 text-lg text-body">Photos coming soon.</p>}
           <ul className="mt-10 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {photos.map((photo) => {
+            {photos.map((photo, i) => {
               const portrait = photo.height > photo.width;
               return (
-                <li key={photo.src} className={cn("reveal", !portrait && "sm:col-span-2")}>
+                <li key={photo.src} className={cn("reveal lift", !portrait && "sm:col-span-2")}>
                   <div className="overflow-hidden rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40">
                     <JharokhaFrame portrait={portrait} ratio={photo.width / photo.height}>
                       <Photo
                         image={photo}
+                        eager={i === 0}
                         sizes={
                           portrait
-                            ? "(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
-                            : "(min-width: 1024px) 740px, 100vw"
+                            ? "(min-width: 1024px) 370px, (min-width: 640px) 45vw, 88vw"
+                            : "(min-width: 1024px) 740px, 92vw"
                         }
                       />
                     </JharokhaFrame>
@@ -66,7 +67,7 @@ export default async function GalleryPage() {
             <SectionHeading id="achievements-title" eyebrow="Achievements" title="Results & honours" />
             <ol className="mt-10 grid gap-5 md:grid-cols-3">
               {achievements.map((a, i) => (
-                <li key={i} className="reveal rounded-2xl border border-sand-300/70 bg-sand-50 p-6">
+                <li key={i} className="reveal lift rounded-2xl border border-sand-300/70 bg-sand-50 p-6">
                   <span className="grid size-11 place-items-center rounded-xl bg-saffron-500 text-dusk-900">
                     <Icon name="trophy" />
                   </span>

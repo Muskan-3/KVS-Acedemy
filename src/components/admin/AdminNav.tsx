@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { showChat } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { Container } from "../ui/Container";
 
@@ -9,7 +10,7 @@ const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/students", label: "Students" },
   { href: "/admin/messages", label: "Messages" },
-  { href: "/admin/chats", label: "Chats" },
+  ...(showChat ? [{ href: "/admin/chats", label: "Chats" }] : []),
   { href: "/admin/updates", label: "Tips & news" },
   { href: "/admin/gallery", label: "Gallery" },
   { href: "/admin/account", label: "Password" },

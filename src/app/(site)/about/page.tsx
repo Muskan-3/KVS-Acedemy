@@ -62,7 +62,7 @@ export default function AboutPage() {
           <SectionHeading id="focus-title" eyebrow="Training" title="What players learn" />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {focusAreas.map((item) => (
-              <li key={item.title} className="reveal rounded-2xl border border-sand-300/70 bg-sand-50 p-6">
+              <li key={item.title} className="reveal lift rounded-2xl border border-sand-300/70 bg-sand-50 p-6">
                 <span className="grid size-11 place-items-center rounded-xl bg-saffron-500 text-dusk-900">
                   <Icon name={item.icon} />
                 </span>
@@ -81,7 +81,7 @@ export default function AboutPage() {
             {site.coaches.map((coach) => (
               <li
                 key={coach.name}
-                className="reveal flex flex-col gap-6 rounded-2xl border border-sand-300/70 bg-white/70 p-6 shadow-sm shadow-sand-300/40 sm:flex-row"
+                className="reveal lift flex flex-col gap-6 rounded-2xl border border-sand-300/70 bg-white/70 p-6 shadow-sm shadow-sand-300/40 sm:flex-row"
               >
                 <JharokhaFrame portrait className="mx-auto w-full max-w-56 shrink-0 self-start rounded-xl sm:mx-0 sm:w-48">
                   <Photo image={images.coaches[coach.photo]} sizes="224px" />

@@ -26,7 +26,7 @@
   --color-jodhpur-700: #27557d;
   --color-maroon-700: #7b2d3b;
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes fade-up {
     from {
@@ -81,6 +81,30 @@ body {
   pointer-events: none;
 }
 
+/* Bandhani dots on solid maroon: give the element padding and it becomes a border. */
+.bandhani-border {
+  background: var(--color-maroon-700)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cg fill='%23f2b066'%3E%3Ccircle cx='8' cy='3' r='1.3'/%3E%3Ccircle cx='3' cy='8' r='1.3'/%3E%3Ccircle cx='13' cy='8' r='1.3'/%3E%3Ccircle cx='8' cy='13' r='1.3'/%3E%3C/g%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23fcf8f0'/%3E%3C/svg%3E")
+    0 0 / 16px;
+}
+
+/* Kabaddi court markings, very faint, behind a section: side lines, lobbies, middle, baulk and bonus lines. */
+.court-lines {
+  position: relative;
+  isolation: isolate;
+}
+
+.court-lines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1320 1020' fill='none' stroke='%237b2d3b' stroke-width='5'%3E%3Cpath d='M10 10h1300v1000H10zM10 110h1300M10 910h1300M660 10v1000M285 110v800M1035 110v800'/%3E%3Cpath d='M185 110v800M1135 110v800' stroke-dasharray='22 14'/%3E%3C/svg%3E")
+    center / cover no-repeat;
+  opacity: 0.055;
+  pointer-events: none;
+}
+
 .leheriya {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' fill='none' stroke-width='1.6'%3E%3Cpath d='M-10 4.5Q0 -1.5 10 4.5T30 4.5T50 4.5' stroke='%23eb9a45'/%3E%3Cpath d='M-10 9Q0 3 10 9T30 9T50 9' stroke='%237b2d3b'/%3E%3Cpath d='M-10 13.5Q0 7.5 10 13.5T30 13.5T50 13.5' stroke='%232f6593'/%3E%3C/svg%3E")
     center / 40px 16px repeat-x;
@@ -112,14 +136,87 @@ fieldset {
   outline-color: var(--color-saffron-300);
 }
 
-/* Scroll-linked reveal; browsers without support simply show the content. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+/* Set by ScrollMotion on things still below the screen; removed when they scroll into view. */
+@media screen {
+  .reveal[data-waiting] {
+    opacity: 0;
+  }
+  [data-waiting] [data-draw-line] {
+    visibility: hidden;
+  }
+}
+
+/* Cards rise slightly under a mouse. Touch screens have no hover, so nothing sticks there. */
+.lift {
+  transition:
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s;
+}
+@media (hover: hover) {
+  .lift:hover {
+    translate: 0 -3px;
+  }
+}
+
+/* The hero photo is visible from the first frame and only settles into place, so it never loads later. */
+.hero-photo {
+  animation: settle 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.04);
+  }
+}
+
+/*
+ * Header: its height never changes, so the page doesn't move. When compact, only
+ * the surface shrinks and the contents slide up, both as transforms.
+ */
+.site-header {
+  --shift: -5px;
+  --shrink: 0.846;
+  pointer-events: none;
+}
+.site-header :is(a, button, nav) {
+  pointer-events: auto;
+}
+.header-surface,
+.header-surface::before {
+  position: absolute;
+  inset: 0 0 -1px;
+}
+.header-surface {
+  transform-origin: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-sand-300) 60%, transparent);
+  background: color-mix(in srgb, var(--color-sand-50) 95%, transparent);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.header-bar {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-header[data-compact]:not([data-open]) .header-surface {
+  transform: scaleY(var(--shrink));
+}
+.site-header[data-compact]:not([data-open]) .header-bar {
+  transform: translateY(var(--shift));
+}
+@media (min-width: 64rem) {
+  .site-header {
+    --shift: -9px;
+    --shrink: 0.778;
+  }
+  /* Real frosted glass on computers only: blurring while scrolling is slow on cheaper phones. */
+  .header-surface {
+    background: color-mix(in srgb, var(--color-sand-50) 78%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .header-surface::before {
+    content: "";
+    background: var(--color-sand-50);
+    transition: opacity 0.3s;
+  }
+  .site-header[data-compact] .header-surface::before {
+    opacity: 0;
   }
 }
 
@@ -131,6 +228,7 @@ fieldset {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

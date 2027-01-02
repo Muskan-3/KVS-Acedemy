@@ -47,6 +47,9 @@ export const site = {
 /** Shown in the privacy note on the Register page, which also covers the chat. */
 export const retentionPeriod = "[Time period, to be decided by the academy]";
 
+/** Set to true once Google sign-in works, to show the chat in the menus and the privacy note. */
+export const showChat: boolean = false;
+
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
@@ -54,8 +57,8 @@ export const navLinks = [
   { href: "/gallery", label: "Gallery" },
   { href: "/updates", label: "Tips & News" },
   { href: "/contact", label: "Contact" },
-  { href: "/chat", label: "Chat" },
-] as const;
+  ...(showChat ? [{ href: "/chat", label: "Chat" }] : []),
+];
 
 export function isPlaceholder(value: string): boolean {
   return /^\[.*\]$/.test(value.trim());

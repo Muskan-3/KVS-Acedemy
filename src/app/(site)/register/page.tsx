@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PlaceholderText } from "@/components/ui/PlaceholderText";
 import { images } from "@/config/images";
-import { retentionPeriod, site } from "@/config/site";
+import { retentionPeriod, showChat, site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Register",
@@ -45,14 +45,18 @@ export default function RegisterPage() {
                 The details are stored in the academy&apos;s online database. Only the academy&apos;s admins can see them
                 on this website; they are never shown to visitors.
               </li>
-              <li>
-                <strong className="text-heading">Academy admins can read all chats.</strong> Other students and parents
-                can&apos;t see your chat.
-              </li>
-              <li>
-                If you use the chat, we also store the parent&apos;s and student&apos;s names, age, phone number and
-                consent, the messages, and the name, email address and profile picture link from your Google account.
-              </li>
+              {showChat && (
+                <>
+                  <li>
+                    <strong className="text-heading">Academy admins can read all chats.</strong> Other students and parents
+                    can&apos;t see your chat.
+                  </li>
+                  <li>
+                    If you use the chat, we also store the parent&apos;s and student&apos;s names, age, phone number and
+                    consent, the messages, and the name, email address and profile picture link from your Google account.
+                  </li>
+                </>
+              )}
               <li>
                 Registering does not give permission to publish photos of the player. The academy asks for that
                 separately.

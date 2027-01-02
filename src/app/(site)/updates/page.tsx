@@ -56,7 +56,7 @@ export default async function UpdatesPage() {
             {announcements.map((item, i) => (
               <li
                 key={i}
-                className="reveal flex gap-4 rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 p-5 sm:gap-5 sm:p-6"
+                className="reveal lift flex gap-4 rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 p-5 sm:gap-5 sm:p-6"
               >
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-saffron-500 text-dusk-900">
                   <Icon name="megaphone" />
@@ -95,7 +95,7 @@ export default async function UpdatesPage() {
           />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {tips.map((tip, i) => (
-              <li key={i} className="reveal flex flex-col rounded-2xl border border-sand-300/70 bg-sand-50 p-6">
+              <li key={i} className="reveal lift flex flex-col rounded-2xl border border-sand-300/70 bg-sand-50 p-6">
                 <div className="flex items-center justify-between gap-3">
                   <span className="grid size-11 place-items-center rounded-xl bg-saffron-500/20 text-accent">
                     <Icon name="bulb" />

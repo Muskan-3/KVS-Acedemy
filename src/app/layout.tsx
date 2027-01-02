@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Laila, Oswald } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/config/site";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const oswald = Oswald({ variable: "--font-oswald", subsets: ["latin"], weight: ["500", "600", "700"] });
 
-/** Devanagari, for the Rajasthani phrases. */
-const laila = Laila({ variable: "--font-laila", subsets: ["devanagari"], weight: "600" });
+/**
+ * Laila (Google Fonts, Open Font License), cut down to the letters in the two greetings: 9 KB instead of 57 KB.
+ * For a phrase with other letters, download a new file from
+ * https://fonts.googleapis.com/css2?family=Laila:wght@600&text=ALL+PHRASES
+ */
+const laila = localFont({ variable: "--font-laila", src: "../fonts/laila-greetings.woff2", weight: "600" });
 
 export const metadata: Metadata = {
   title: {

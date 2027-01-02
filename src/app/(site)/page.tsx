@@ -1,4 +1,5 @@
 import { LeheriyaDivider } from "@/components/decor/LeheriyaDivider";
+import { RaidCourt } from "@/components/decor/RaidCourt";
 import { Hero } from "@/components/home/Hero";
 import { HighlightCard, type Highlight } from "@/components/home/HighlightCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -91,9 +92,10 @@ export default function HomePage() {
       <section aria-labelledby="join-title" className="bg-sand-100 py-20 sm:py-24">
         <Container>
           <SectionHeading id="join-title" eyebrow="How to join" title="Three steps to the court" align="center" />
-          <ol className="mt-12 grid gap-6 md:grid-cols-3">
+          <RaidCourt className="mx-auto mt-10 block w-full max-w-3xl" />
+          <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {steps.map((step, i) => (
-              <li key={step.title} className="reveal rounded-2xl border border-sand-300/70 bg-sand-50 p-7">
+              <li key={step.title} className="reveal lift rounded-2xl border border-sand-300/70 bg-sand-50 p-7">
                 <span className="font-display text-5xl font-semibold text-jodhpur-600">0{i + 1}</span>
                 <h3 className="mt-3 font-display text-xl font-semibold text-heading">{step.title}</h3>
                 <p className="mt-2 leading-relaxed text-body">{step.text}</p>

@@ -1,3 +1,5 @@
+import type { KitDrawing } from "@/components/decor/KitIllustration";
+
 /**
  * Training batches. While this list is empty, the Batches page asks visitors to
  * call or WhatsApp, and the Register form leaves out the batch question. Add the
@@ -20,9 +22,9 @@ export const batches: Batch[] = [];
 export const feeNotes: string = "";
 
 /** General kit advice; not academy-specific facts. */
-export const whatToBring = [
-  "Comfortable sports clothes",
-  "A full water bottle",
-  "A small towel",
-  "Short, trimmed nails and no jewellery (needed for safe play)",
+export const whatToBring: Array<{ drawing: KitDrawing; title: string; text: string }> = [
+  { drawing: "clothes", title: "Sports clothes", text: "Comfortable and easy to move in." },
+  { drawing: "bottle", title: "Water bottle", text: "Bring it full." },
+  { drawing: "towel", title: "Small towel", text: "To wipe off sweat." },
+  { drawing: "nails", title: "Trimmed nails, no jewellery", text: "Needed for safe play." },
 ];

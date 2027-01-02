@@ -17,15 +17,15 @@ export function HighlightCard({ href, title, text, cta, icon, image }: Highlight
   return (
     <Link
       href={href}
-      className="reveal group flex h-full flex-col overflow-hidden rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 transition duration-300 hover:-translate-y-0.5 hover:border-saffron-500 hover:shadow-lg hover:shadow-sand-300/50"
+      className="reveal group flex h-full flex-col overflow-hidden rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 lift hover:border-saffron-500"
     >
       <div className="relative">
         <JharokhaFrame>
           {image?.src ? (
             <Photo
               image={image}
-              sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-              className="transition duration-500 group-hover:scale-[1.03]"
+              sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 88vw"
+              className="transition-[scale] duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="bandhani absolute! inset-0 grid place-items-center bg-sand-50 text-jodhpur-600">

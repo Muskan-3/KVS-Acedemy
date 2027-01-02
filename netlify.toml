@@ -1,0 +1,6 @@
+# Lets phones keep the academy's photos for a week instead of checking each one on every visit.
+# To replace a photo, give the new file a new name, or visitors may see the old one for up to a week.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"

@@ -32,6 +32,13 @@ const photos = {
     height: 1600,
     position: "50% 62%",
   }),
+  /** The part of the photo above that phones and tablets show, so they don't download the rest. */
+  jacketsWide: academyPhoto("academy-jackets-wide.jpg", {
+    alt: "Two players on the training mats point to the KVS Kabaddi badge on their jackets",
+    width: 1366,
+    height: 1025,
+    position: "50% 62%",
+  }),
   fortVisit: academyPhoto("fort-visit.jpg", {
     alt: "Three people from the academy sit on a stone wall with a hilltop fort behind them",
     width: 1200,
@@ -78,6 +85,7 @@ const photos = {
 
 export const images = {
   hero: photos.jackets,
+  heroSmall: photos.jacketsWide,
   aboutHeader: photos.fortVisit,
   aboutAcademy: photos.trainingLaugh,
   /** No photos yet: each shows "Photo coming soon". To add one, use academyPhoto() as above. */
@@ -86,6 +94,9 @@ export const images = {
     rajendraBhakar: { src: null, alt: "Coach Rajendra Bhakar", width: 1200, height: 1500 } as SiteImage,
   },
   batches: photos.trainingMats,
+  batchesKit: photos.trainingLaugh,
+  /** Shown wide: cropped at the top only, so everyone in the group stays in view. */
+  batchesBanner: { ...photos.teamTrophy, position: "50% 88%" },
   gallery: photos.teamTrophy,
   updates: photos.matchMoment,
   register: photos.twoPlayers,

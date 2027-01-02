@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { ContactActions } from "@/components/ui/ContactActions";
 import { Container } from "@/components/ui/Container";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { LazyMap } from "@/components/ui/LazyMap";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PlaceholderText } from "@/components/ui/PlaceholderText";
 import { isPlaceholder, mapEmbedSrc, site, telHref, whatsappHref } from "@/config/site";
@@ -40,20 +41,20 @@ export default function ContactPage() {
 
             <dl className="space-y-4 rounded-2xl border border-sand-300/70 bg-white/70 shadow-sm shadow-sand-300/40 p-6">
               {details.map((d) => (
-                <div key={d.label} className="flex items-start gap-3">
-                  <Icon name={d.icon} className="mt-0.5 size-5 shrink-0 text-accent" />
-                  <div className="min-w-0">
-                    <dt className="text-sm text-body">{d.label}</dt>
-                    <dd className="break-words text-heading">
-                      {d.href && !isPlaceholder(d.value) ? (
-                        <a href={d.href} className="underline hover:text-accent">
-                          {d.value}
-                        </a>
-                      ) : (
-                        <PlaceholderText value={d.value} />
-                      )}
-                    </dd>
-                  </div>
+                <div key={d.label} className="relative pl-8">
+                  <dt className="text-sm text-body">
+                    <Icon name={d.icon} className="absolute left-0 top-0.5 size-5 text-accent" />
+                    {d.label}
+                  </dt>
+                  <dd className="break-words text-heading">
+                    {d.href && !isPlaceholder(d.value) ? (
+                      <a href={d.href} className="underline hover:text-accent">
+                        {d.value}
+                      </a>
+                    ) : (
+                      <PlaceholderText value={d.value} />
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -83,13 +84,7 @@ export default function ContactPage() {
             </a>
           </div>
           <div className="mt-5 overflow-hidden rounded-2xl border border-sand-300/70">
-            <iframe
-              title={`Map showing ${site.name}`}
-              src={mapEmbedSrc()}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="block h-80 w-full sm:h-96"
-            />
+            <LazyMap title={`Map showing ${site.name}`} src={mapEmbedSrc()} />
           </div>
         </Container>
       </section>

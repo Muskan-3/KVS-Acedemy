@@ -10,7 +10,7 @@ const variants: Record<Variant, string> = {
 
 export const buttonClasses = (variant: Variant = "primary", className?: string) =>
   cn(
-    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-display text-base font-semibold uppercase tracking-wider transition-colors duration-200",
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-display text-base font-semibold uppercase tracking-wider touch-manipulation transition-[color,background-color,border-color,scale] duration-200 active:scale-[0.97]",
     variants[variant],
     className,
   );

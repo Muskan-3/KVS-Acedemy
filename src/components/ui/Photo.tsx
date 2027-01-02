@@ -33,6 +33,7 @@ export function Photo({ image, sizes, className, eager }: Props) {
       src={image.src}
       alt={image.alt}
       fill
+      quality={65}
       sizes={sizes}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
